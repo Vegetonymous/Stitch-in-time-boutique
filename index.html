@@ -1086,7 +1086,7 @@
         <div class="form-grid" style="margin-bottom: var(--space-md);">
           <div class="field">
             <label for="order-search-input" data-i18n="lbl_search_orders">Barcode / Invoice # / Customer Lookup</label>
-            <input type="text" id="order-search-input" class="input" oninput="renderOrdersList()" placeholder="e.g. #0003, SIT-0003, Kavita, 9820750033">
+            <input type="text" id="order-search-input" class="input" oninput="renderOrdersList()" placeholder="e.g. #0001, SIT-0001, Customer, Phone">
           </div>
           <div class="field">
             <label for="order-sort-select" data-i18n="lbl_sort_orders">Sort By</label>
@@ -1456,8 +1456,29 @@
               </button>
             </div>
 
+            <div style="margin-top:var(--space-md); padding-top:var(--space-md); border-top:1px dashed var(--outline-variant);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+                <span class="label-caps">Live Multi-Phone Cloud Sync (Free Firebase DB)</span>
+                <span id="cloud-sync-status" style="font-size:0.75rem; font-weight:600; color:var(--on-surface-variant);">Offline Only</span>
+              </div>
+              <div class="field" style="margin-bottom:var(--space-sm);">
+                <label for="cloud-sync-url">Cloud Database JSON Endpoint (Optional, for syncing 2+ phones)</label>
+                <input type="url" id="cloud-sync-url" class="input" placeholder="Paste your Firebase Realtime DB .json URL">
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveCloudSyncUrl()">
+                  <i data-lucide="save" width="14" height="14"></i>
+                  <span>Save Sync URL</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="syncWithCloud(true)">
+                  <i data-lucide="refresh-cw" width="14" height="14"></i>
+                  <span>Sync Now</span>
+                </button>
+              </div>
+            </div>
+
             <p style="font-size:0.8125rem; color:var(--on-surface-variant); margin:var(--space-md) 0 0;">
-              Free Personal Google Cloud Sync: Save the exported <code>.json</code> snapshot inside your personal Google Drive folder (<code>My Drive / Stitch in Time Backups</code>) and restore on any device with zero paid servers.
+              Free Personal Google Cloud Sync: Save the exported <code>.json</code> snapshot inside your personal Google Drive folder (<code>My Drive / Stitch in Time Backups</code>) and restore on any device with zero paid servers, OR paste your own free Firebase Realtime DB URL above to auto-sync across phones.
             </p>
           </div>
 
@@ -1605,7 +1626,7 @@
   <div id="modal-invoice" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-head no-print">
-        <h2 id="inv-modal-heading">Invoice Preview #0003</h2>
+        <h2 id="inv-modal-heading">Invoice Preview #0001</h2>
         <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
           <button type="button" class="btn btn-primary btn-sm" onclick="downloadCurrentInvoicePng()">
             <i data-lucide="image" width="14" height="14"></i>
@@ -1653,7 +1674,7 @@
             </div>
           </div>
           <div class="invoice-meta-right">
-            <div class="invoice-num-pill tabular" id="inv-number-pill">Invoice No. #0003</div>
+            <div class="invoice-num-pill tabular" id="inv-number-pill">Invoice No. #0001</div>
             <div class="label-caps" style="margin-bottom:var(--space-xs);">Invoice to</div>
             <div style="font-weight:700; font-size:1.05rem;" id="inv-to-name">Kavita Dedhia</div>
             <div style="font-size:0.875rem; color:var(--invoice-muted);" id="inv-to-area">Vadala</div>
@@ -1741,7 +1762,7 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('modal-upi')">Close</button>
       </div>
       <div style="text-align:center;">
-        <div class="badge-warm" id="upi-inv-badge" style="margin-bottom:var(--space-sm);">Invoice #0003</div>
+        <div class="badge-warm" id="upi-inv-badge" style="margin-bottom:var(--space-sm);">Invoice #0001</div>
         <div style="margin-bottom:var(--space-sm);">
           <canvas id="upi-qr-canvas" width="220" height="220" style="border:var(--warm-hairline); border-radius:var(--rounded); background:var(--invoice-paper); padding:var(--space-xs);"></canvas>
         </div>
@@ -2033,7 +2054,7 @@
         storageMode: 'app-state',
         pinCode: '',
         biometricEnabled: false,
-        nextInvoiceSeq: 4,
+        nextInvoiceSeq: 1,
         shop: {
           name: `STITCH IN TIME BOUTIQUE`,
           address: `shop no .4/A Vora bhuvan DR Ambedkar road Maheswari Udhyan king Circle matunga Mumbai City 400019`,
@@ -2042,39 +2063,9 @@
           email: `jagdish.sit@gmail.com`,
           upiId: `9892081160@upi`
         },
-        orders: [
-          {
-            id: `ord_0003`,
-            seq: 3,
-            invoiceNo: `#0003`,
-            barcode: `SIT-0003`,
-            trackingCode: `SIT-0003-KD`,
-            customerName: `Kavita Dedhia`,
-            customerArea: `Vadala`,
-            customerPhone: `+919820750033`,
-            items: [
-              {
-                name: `Anar kali Top &pant`,
-                category: `Stitching`,
-                qty: 1,
-                unitPrice: 6150,
-                total: 6150.00,
-                taxRate: 0,
-                taxAmount: 0.00,
-                subTotal: 6150.00
-              }
-            ],
-            issueDate: `26/12/2026`,
-            trialDate: `-------`,
-            deliveryDate: `20/01/2027`,
-            total: 6150.00,
-            advance: 0.00,
-            due: 6150.00,
-            status: `Pending`,
-            karigarId: `kar_1`,
-            notes: `Anarkali Top & Pant bespoke stitching`
-          }
-        ],
+        cloudSyncUrl: '',
+        updatedAt: 0,
+        orders: [],
         measurements: [
           {
             id: `meas_kavita`,
@@ -2150,16 +2141,33 @@
     // =========================================================================
     // 2. INITIALIZATION & GEMINI NOTEBOOK SHIM PERSISTENCE
     // =========================================================================
+    const LOCAL_STORAGE_KEY = 'sit_boutique_state_v1';
+
     async function initApp() {
+      let loaded = null;
       try {
-        if (window.notebookAppApi) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
-            appState = mergeSavedState(createDefaultState(), saved);
+        const rawLocal = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (rawLocal) {
+          const parsedLocal = JSON.parse(rawLocal);
+          if (parsedLocal && typeof parsedLocal === 'object') {
+            loaded = parsedLocal;
           }
         }
-      } catch (e) {
-        // Fallback cleanly to default state
+      } catch (e) {}
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (!loaded || (Number(saved.updatedAt) || 0) > (Number(loaded.updatedAt) || 0)) {
+              loaded = saved;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (loaded) {
+        appState = mergeSavedState(createDefaultState(), loaded);
       }
 
       // Ensure sequential counter never duplicates existing invoices
@@ -2179,6 +2187,11 @@
       initSketchPadEvents();
       setupPwaListeners();
       updateOfflineStatus();
+      updateCloudSyncStatusUI();
+
+      if (appState.cloudSyncUrl) {
+        syncWithCloud(false);
+      }
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
@@ -2216,13 +2229,108 @@
 
     async function persistState() {
       syncSequentialCounter();
+      appState.updatedAt = Date.now();
       updateStorageMeter();
+      let savedLocally = false;
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+        savedLocally = true;
+      } catch (e) {}
+
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
           await window.notebookAppApi.setAppState(appState);
+          savedLocally = true;
+        }
+      } catch (e) {}
+
+      if (!savedLocally) {
+        showToast(`Storage save warning: export a backup soon.`);
+      }
+
+      if (appState.cloudSyncUrl && navigator.onLine) {
+        pushStateToCloud();
+      }
+    }
+
+    function updateCloudSyncStatusUI(msg) {
+      const el = document.getElementById('cloud-sync-status');
+      const input = document.getElementById('cloud-sync-url');
+      if (input && typeof appState.cloudSyncUrl === 'string') {
+        input.value = appState.cloudSyncUrl;
+      }
+      if (!el) return;
+      if (msg) {
+        el.textContent = msg;
+        return;
+      }
+      el.textContent = appState.cloudSyncUrl ? 'Cloud Sync Active' : 'Offline Only';
+      el.style.color = appState.cloudSyncUrl ? 'var(--positive)' : 'var(--on-surface-variant)';
+    }
+
+    function saveCloudSyncUrl() {
+      const input = document.getElementById('cloud-sync-url');
+      let url = input ? input.value.trim() : '';
+      if (url && !url.endsWith('.json')) {
+        url = url.replace(/\/+$/, '') + '/stitch_in_time.json';
+        if (input) input.value = url;
+      }
+      appState.cloudSyncUrl = url;
+      persistState();
+      updateCloudSyncStatusUI();
+      if (url) {
+        syncWithCloud(true);
+      } else {
+        showToast('Cloud Sync URL cleared (Offline Only).');
+      }
+    }
+
+    async function pushStateToCloud() {
+      if (!appState.cloudSyncUrl) return;
+      try {
+        const res = await fetch(appState.cloudSyncUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appState)
+        });
+        if (res.ok) {
+          updateCloudSyncStatusUI('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
         }
       } catch (e) {
-        showToast(`Storage save warning: export a backup soon.`);
+        updateCloudSyncStatusUI('Offline (Queued)');
+      }
+    }
+
+    async function syncWithCloud(manual) {
+      if (!appState.cloudSyncUrl) {
+        if (manual) showToast('Paste your Cloud Sync URL first.');
+        return;
+      }
+      try {
+        updateCloudSyncStatusUI('Syncing...');
+        const res = await fetch(appState.cloudSyncUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const cloudData = await res.json();
+        if (cloudData && typeof cloudData === 'object' && Array.isArray(cloudData.orders)) {
+          const cloudTime = Number(cloudData.updatedAt) || 0;
+          const localTime = Number(appState.updatedAt) || 0;
+          if (cloudTime > localTime || (appState.orders.length === 0 && cloudData.orders.length > 0)) {
+            appState = mergeSavedState(createDefaultState(), cloudData);
+            syncSequentialCounter();
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+            populateShopSettingsForm();
+            applyLanguageUI();
+            renderAll();
+            updateCloudSyncStatusUI('Pulled from Cloud');
+            if (manual) showToast('Synced latest data from cloud (' + appState.orders.length + ' orders).');
+            return;
+          }
+        }
+        await pushStateToCloud();
+        if (manual) showToast('Cloud is up to date.');
+      } catch (e) {
+        updateCloudSyncStatusUI('Sync failed (Offline)');
+        if (manual) showToast('Could not reach cloud URL. Check internet & DB rules.');
       }
     }
 
