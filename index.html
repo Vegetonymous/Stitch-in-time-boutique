@@ -2320,13 +2320,52 @@
 
     let isSyncingCloud = false;
 
+    function sanitizeFirebaseKeys(val) {
+      if (Array.isArray(val)) return val.map(sanitizeFirebaseKeys);
+      if (val && typeof val === 'object') {
+        const out = {};
+        Object.keys(val).forEach(k => {
+          const safeKey = (k === '' ? '__EMPTY__' : String(k))
+            .replace(/\./g, '__DOT__')
+            .replace(/\$/g, '__DOL__')
+            .replace(/#/g, '__HASH__')
+            .replace(/\[/g, '__LB__')
+            .replace(/\]/g, '__RB__')
+            .replace(/\//g, '__SL__');
+          out[safeKey] = sanitizeFirebaseKeys(val[k]);
+        });
+        return out;
+      }
+      return val;
+    }
+
+    function unsanitizeFirebaseKeys(val) {
+      if (Array.isArray(val)) return val.map(unsanitizeFirebaseKeys);
+      if (val && typeof val === 'object') {
+        const out = {};
+        Object.keys(val).forEach(k => {
+          const origKey = k === '__EMPTY__' ? '' : String(k)
+            .replace(/__DOT__/g, '.')
+            .replace(/__DOL__/g, '$')
+            .replace(/__HASH__/g, '#')
+            .replace(/__LB__/g, '[')
+            .replace(/__RB__/g, ']')
+            .replace(/__SL__/g, '/');
+          out[origKey] = unsanitizeFirebaseKeys(val[k]);
+        });
+        return out;
+      }
+      return val;
+    }
+
     async function pushStateToCloud() {
       if (!appState.cloudSyncUrl) return;
       try {
+        const safePayload = sanitizeFirebaseKeys(appState);
         const res = await fetch(appState.cloudSyncUrl, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(appState)
+          body: JSON.stringify(safePayload)
         });
         if (res.ok) {
           updateCloudSyncStatusUI('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
@@ -2349,7 +2388,8 @@
         updateCloudSyncStatusUI('Syncing...');
         const res = await fetch(appState.cloudSyncUrl, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const cloudData = await res.json();
+        const cloudDataRaw = await res.json();
+        const cloudData = cloudDataRaw ? unsanitizeFirebaseKeys(cloudDataRaw) : null;
 
         if (cloudData && typeof cloudData === 'object') {
           const cloudTime = Number(cloudData.updatedAt) || 0;
