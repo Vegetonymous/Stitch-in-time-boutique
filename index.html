@@ -2227,7 +2227,37 @@
       }
     }
 
-    async function persistState() {
+    function toArraySafe(val) {
+      if (Array.isArray(val)) return val.filter(Boolean);
+      if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
+      return [];
+    }
+
+    function mergeCollectionById(localArr, cloudArr, trashedIds, preferCloud) {
+      const map = new Map();
+      const order = [];
+      const addItem = (item, fromCloud) => {
+        if (!item || typeof item !== 'object') return;
+        const id = item.id || item.invoiceNo || JSON.stringify(item);
+        if (trashedIds && trashedIds.has(id)) return;
+        if (!map.has(id)) {
+          map.set(id, item);
+          order.push(id);
+        } else {
+          const existing = map.get(id);
+          const existingTime = Number(existing.updatedAtTs || 0);
+          const itemTime = Number(item.updatedAtTs || 0);
+          if (itemTime > existingTime || (itemTime === existingTime && fromCloud && preferCloud)) {
+            map.set(id, item);
+          }
+        }
+      };
+      toArraySafe(localArr).forEach(it => addItem(it, false));
+      toArraySafe(cloudArr).forEach(it => addItem(it, true));
+      return order.map(id => map.get(id));
+    }
+
+    async function persistState(skipCloudPush) {
       syncSequentialCounter();
       appState.updatedAt = Date.now();
       updateStorageMeter();
@@ -2248,7 +2278,7 @@
         showToast(`Storage save warning: export a backup soon.`);
       }
 
-      if (appState.cloudSyncUrl && navigator.onLine) {
+      if (!skipCloudPush && appState.cloudSyncUrl) {
         pushStateToCloud();
       }
     }
@@ -2276,7 +2306,10 @@
         if (input) input.value = url;
       }
       appState.cloudSyncUrl = url;
-      persistState();
+      // Save URL locally WITHOUT bumping updatedAt or overwriting cloud before pulling
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
       updateCloudSyncStatusUI();
       if (url) {
         syncWithCloud(true);
@@ -2284,6 +2317,8 @@
         showToast('Cloud Sync URL cleared (Offline Only).');
       }
     }
+
+    let isSyncingCloud = false;
 
     async function pushStateToCloud() {
       if (!appState.cloudSyncUrl) return;
@@ -2295,6 +2330,8 @@
         });
         if (res.ok) {
           updateCloudSyncStatusUI('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        } else {
+          updateCloudSyncStatusUI('Sync Error (' + res.status + ')');
         }
       } catch (e) {
         updateCloudSyncStatusUI('Offline (Queued)');
@@ -2306,33 +2343,89 @@
         if (manual) showToast('Paste your Cloud Sync URL first.');
         return;
       }
+      if (isSyncingCloud) return;
+      isSyncingCloud = true;
       try {
         updateCloudSyncStatusUI('Syncing...');
         const res = await fetch(appState.cloudSyncUrl, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const cloudData = await res.json();
-        if (cloudData && typeof cloudData === 'object' && Array.isArray(cloudData.orders)) {
+
+        if (cloudData && typeof cloudData === 'object') {
           const cloudTime = Number(cloudData.updatedAt) || 0;
           const localTime = Number(appState.updatedAt) || 0;
-          if (cloudTime > localTime || (appState.orders.length === 0 && cloudData.orders.length > 0)) {
-            appState = mergeSavedState(createDefaultState(), cloudData);
-            syncSequentialCounter();
+          const preferCloud = cloudTime >= localTime || appState.orders.length === 0;
+
+          // Merge trash first so deleted items stay deleted
+          const mergedTrash = mergeCollectionById(appState.trash, cloudData.trash, null, preferCloud);
+          const trashedIds = new Set();
+          mergedTrash.forEach(t => {
+            if (t && t.item && t.item.id) trashedIds.add(t.item.id);
+          });
+
+          const cloudOrders = toArraySafe(cloudData.orders);
+          const localOrders = toArraySafe(appState.orders);
+          const mergedOrders = mergeCollectionById(localOrders, cloudOrders, trashedIds, preferCloud);
+
+          const mergedMeasurements = mergeCollectionById(appState.measurements, cloudData.measurements, trashedIds, preferCloud);
+          const mergedKarigars = mergeCollectionById(appState.karigars, cloudData.karigars, trashedIds, preferCloud);
+          const mergedInventory = mergeCollectionById(appState.inventory, cloudData.inventory, trashedIds, preferCloud);
+          const mergedPortfolio = mergeCollectionById(appState.portfolio, cloudData.portfolio, trashedIds, preferCloud);
+
+          const base = createDefaultState();
+          const settingsSource = preferCloud ? cloudData : appState;
+          appState = Object.assign({}, base, settingsSource, {
+            cloudSyncUrl: appState.cloudSyncUrl,
+            orders: mergedOrders,
+            measurements: mergedMeasurements.length ? mergedMeasurements : base.measurements,
+            karigars: mergedKarigars.length ? mergedKarigars : base.karigars,
+            inventory: mergedInventory.length ? mergedInventory : base.inventory,
+            portfolio: mergedPortfolio.length ? mergedPortfolio : base.portfolio,
+            trash: mergedTrash,
+            nextInvoiceSeq: Math.max(Number(appState.nextInvoiceSeq) || 1, Number(cloudData.nextInvoiceSeq) || 1),
+            updatedAt: Math.max(localTime, cloudTime)
+          });
+          appState.shop = Object.assign({}, base.shop, settingsSource.shop || {});
+          syncSequentialCounter();
+
+          try {
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-            populateShopSettingsForm();
-            applyLanguageUI();
-            renderAll();
-            updateCloudSyncStatusUI('Pulled from Cloud');
-            if (manual) showToast('Synced latest data from cloud (' + appState.orders.length + ' orders).');
-            return;
+          } catch (e) {}
+          updateStorageMeter();
+          populateShopSettingsForm();
+          applyLanguageUI();
+          renderAll();
+
+          const cloudNeedsUpdate =
+            mergedOrders.length > cloudOrders.length ||
+            localTime > cloudTime;
+
+          if (cloudNeedsUpdate) {
+            await pushStateToCloud();
+          } else {
+            updateCloudSyncStatusUI('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
           }
+          if (manual) {
+            showToast('Synced! ' + appState.orders.length + ' order(s) up to date.');
+          }
+        } else {
+          // Cloud is currently empty (null) -> push local state up
+          await pushStateToCloud();
+          if (manual) showToast('Connected & uploaded local data to cloud.');
         }
-        await pushStateToCloud();
-        if (manual) showToast('Cloud is up to date.');
       } catch (e) {
         updateCloudSyncStatusUI('Sync failed (Offline)');
-        if (manual) showToast('Could not reach cloud URL. Check internet & DB rules.');
+        if (manual) showToast('Could not reach cloud URL. Check internet & Firebase Rules.');
+      } finally {
+        isSyncingCloud = false;
       }
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && appState && appState.cloudSyncUrl) {
+        syncWithCloud(false);
+      }
+    });
 
     function formatSeqNo(seq) {
       const n = Math.max(1, Number(seq) || 1);
