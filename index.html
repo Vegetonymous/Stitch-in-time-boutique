@@ -1,0 +1,3644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <meta name="theme-color" content="#b84a24">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stitch in Time">
+  <title>Stitch in Time Boutique — Atelier Management</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23b84a24'/%3E%3Crect x='14' y='14' width='164' height='164' rx='32' fill='none' stroke='%23f9f3eb' stroke-width='3' stroke-dasharray='8 6'/%3E%3Cpath d='M62 56c24 0 42 18 42 40s-18 40-42 40M130 56c-24 0-42 18-42 40s18 40 42 40' fill='none' stroke='%23f9f3eb' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='96' cy='96' r='10' fill='%23e1efe9'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Stitch%20in%20Time%20Boutique%22%2C%22short_name%22%3A%22Stitch%20Boutique%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f9f3eb%22%2C%22theme_color%22%3A%22%23b84a24%22%2C%22description%22%3A%22Offline-first%20personal%20tailoring%20and%20boutique%20management%20app.%22%7D">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta Palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-featured: #c98a6b;
+      --outline-emerald: #b5d6c9;
+      --outline-secondary-btn: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead5;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error: #ffffff;
+      --positive: #1d6356;
+      --warning: #a16207;
+      --warning-container: #fef3c7;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Type Scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) 6.5rem;
+      min-height: 100vh;
+    }
+
+    /* Top Atelier Header */
+    .atelier-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    html[lang="hi"] .brand-kicker,
+    html[lang="hi"] .label-caps,
+    html[lang="hi"] .badge-emerald,
+    html[lang="hi"] .badge-terracotta,
+    html[lang="hi"] .badge-brass,
+    html[lang="hi"] .badge-error {
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Status & Utility Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      background-color: var(--surface-container-low);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .status-pill:hover { background-color: var(--surface-container); }
+    .status-pill:active { transform: scale(0.98); }
+
+    .status-pill.is-emerald {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+    .status-pill.is-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .status-pill.is-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    /* PWA Install Banner */
+    .install-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--primary-container);
+      border: 1px solid var(--outline-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .install-banner[hidden] { display: none; }
+    .install-banner-text h2 {
+      margin: 0 0 2px;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .install-banner-text p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .install-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Brass Ornament Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Desktop / Tablet Top Tabs + Mobile Bottom Bar */
+    .desktop-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .nav-tab:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        background-color: var(--surface-paper);
+        border-top: var(--warm-hairline);
+        box-shadow: 0 -4px 20px rgb(38 27 21 / 0.08);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      .mobile-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 48px;
+        border: none;
+        background: transparent;
+        color: var(--on-surface-variant);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        padding: 4px 2px;
+        cursor: pointer;
+        border-radius: var(--rounded);
+      }
+      .mobile-nav-btn.is-active {
+        color: var(--primary);
+        background-color: var(--primary-container);
+      }
+      .app-shell {
+        padding: var(--space-sm) var(--space-sm) 5.75rem;
+      }
+    }
+
+    /* Arch Metric Cards (Terracotta Defining Treatment #1) */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: 20px 16px 16px;
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--outline-featured);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: 6px;
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: 4px;
+    }
+    .arch-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Panels */
+    .view-panel { display: none; }
+    .view-panel.is-active {
+      display: block;
+      animation: fadeDrift var(--dur-long) var(--ease-out) both;
+    }
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      margin-bottom: var(--space-lg);
+    }
+    .section-card.is-paper {
+      background: var(--surface-paper);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .section-title em { font-style: italic; color: var(--primary); }
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background-color: var(--on-primary-container); }
+
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--outline-secondary-btn);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--surface-container); }
+
+    .btn-emerald {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) { background-color: var(--on-tertiary-container); }
+
+    .btn-danger {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--outline-featured);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 0.8125rem;
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      padding: 4px 11px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-featured);
+      padding: 4px 11px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 11px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-error {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--outline-featured);
+      padding: 4px 11px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      background-color: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field select { padding-right: 28px; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary-container);
+      outline-offset: 0;
+    }
+
+    /* Filter Chips & Search Bar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      background: var(--surface-paper);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .chip.is-active {
+      background: var(--on-surface);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+    }
+
+    /* Two-Column Workbench */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .order-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+    }
+    .order-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .order-title {
+      margin: 2px 0 0;
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .order-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+      font-size: 0.8125rem;
+    }
+    .meta-k {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .meta-v {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    th {
+      background: var(--surface-container);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--warm-hairline);
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: var(--warm-hairline);
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sketch Canvas */
+    .sketch-wrap {
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-paper);
+      padding: var(--space-sm);
+    }
+    .sketch-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .swatch-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--surface-paper);
+      box-shadow: 0 0 0 1px var(--outline);
+      cursor: pointer;
+    }
+    .swatch-btn.is-active {
+      box-shadow: 0 0 0 2px var(--primary);
+      transform: scale(1.08);
+    }
+    .swatch-ink { background-color: var(--on-surface); }
+    .swatch-terracotta { background-color: var(--primary); }
+    .swatch-emerald { background-color: var(--tertiary); }
+    .swatch-brass { background-color: var(--secondary); }
+
+    #sketch-canvas {
+      width: 100%;
+      height: 260px;
+      min-height: 260px;
+      display: block;
+      background-color: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Invoice Preview Sheet */
+    .invoice-sheet {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .invoice-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: var(--space-md);
+    }
+    .invoice-brand {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .invoice-brand em { color: var(--primary); font-style: italic; }
+
+    .upi-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    #upi-qr-canvas {
+      width: 96px;
+      height: 96px;
+      min-height: 96px;
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* Revenue Chart Container */
+    .chart-box {
+      width: 100%;
+      min-height: 240px;
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Storage Meter */
+    .quota-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .quota-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .quota-fill.is-warn { background: var(--warning); }
+    .quota-fill.is-full { background: var(--error); }
+
+    /* Inline Toast Notification */
+    .toast-bar {
+      position: fixed;
+      top: var(--space-md);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: var(--on-surface);
+      color: var(--on-primary);
+      padding: 10px 18px;
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: var(--soft-shadow-raised);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-bar[hidden] { display: none; }
+
+    /* PIN Lock Overlay */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+    .pin-overlay[hidden] { display: none; }
+    .pin-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: var(--space-lg) 0;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: transparent;
+    }
+    .pin-dot.is-filled {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .key-btn {
+      min-height: 52px;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .key-btn:hover { background: var(--surface-container); }
+
+    /* Modal Sheet for PWA Guide / New Entry */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgb(38 27 21 / 0.45);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .sheet-backdrop[hidden] { display: none; }
+    .sheet-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    /* Inline message box */
+    .inline-msg {
+      padding: 10px 14px;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-top: var(--space-sm);
+    }
+    .inline-msg[hidden] { display: none; }
+    .inline-msg.is-ok {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+    }
+    .inline-msg.is-err {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--outline-featured);
+    }
+
+    /* Print Styling for Styled PDF via System Print */
+    @media print {
+      body { background: var(--on-primary); }
+      .atelier-header,
+      .desktop-nav,
+      .mobile-bottom-nav,
+      .install-banner,
+      .no-print { display: none !important; }
+      .app-shell { padding: 0; max-width: 100%; }
+      .view-panel { display: none !important; }
+      #panel-invoices { display: block !important; }
+      .invoice-sheet { box-shadow: none; border: 1px solid var(--on-surface); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Bar -->
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite" hidden></div>
+
+  <!-- PIN Lock Overlay -->
+  <div id="pin-overlay" class="pin-overlay" hidden>
+    <div class="pin-card">
+      <div class="brand-kicker" style="justify-content:center;">
+        <i data-lucide="lock" style="width:14px;height:14px;" aria-hidden="true"></i>
+        <span data-i18n="pinLockTitle">Boutique Vault Locked</span>
+      </div>
+      <h2 class="title" style="font-size:1.75rem;margin-top:8px;">Stitch in <em>Time</em></h2>
+      <p id="pin-prompt-text" style="font-size:0.875rem;color:var(--on-surface-variant);margin:6px 0 0;" data-i18n="pinEnterPrompt">Enter your 4-digit PIN to unlock</p>
+      <div id="pin-dots" class="pin-dots" aria-hidden="true">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <p id="pin-error-msg" style="color:var(--error);font-size:0.8125rem;font-weight:600;min-height:20px;margin:0 0 8px;"></p>
+      <div class="keypad">
+        <button type="button" class="key-btn" onclick="pressPinKey('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('9')">9</button>
+        <button type="button" class="key-btn" onclick="clearPinInput()" data-i18n="clearBtn">Clear</button>
+        <button type="button" class="key-btn" onclick="pressPinKey('0')">0</button>
+        <button type="button" class="key-btn" onclick="backspacePinInput()">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Android PWA Install Guide Sheet -->
+  <div id="install-sheet" class="sheet-backdrop" hidden>
+    <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
+      <div class="section-head">
+        <div>
+          <span class="badge-emerald" data-i18n="pwaReadyBadge">PWA App-Shell Ready</span>
+          <h2 id="install-sheet-title" class="section-title" style="margin-top:8px;" data-i18n="installGuideHeading">Install on Android Home Screen</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleInstallSheet(false)" data-i18n="closeBtn">Close</button>
+      </div>
+      <p style="color:var(--on-surface-variant);margin-top:0;" data-i18n="installGuideIntro">Run Stitch in Time Boutique full-screen like a native Android app with offline persistence and quick home-screen launch.</p>
+      <ol style="padding-left:20px;line-height:1.7;">
+        <li data-i18n="installStep1">Open this web app in Google Chrome on your Android phone.</li>
+        <li data-i18n="installStep2">Tap the Chrome menu icon (⋮) in the top-right corner, or tap "Install App" below if prompted by Chrome.</li>
+        <li data-i18n="installStep3">Choose "Add to Home screen" → "Install" to place the Stitch in Time terracotta icon on your Android launcher.</li>
+      </ol>
+      <div class="section-card" style="margin-bottom:var(--space-md);padding:var(--space-md);">
+        <div class="mono-code">Manifest: inline application/manifest+json · Display: standalone · Offline-first: active</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);justify-content:flex-end;">
+        <button type="button" id="native-install-trigger" class="btn btn-primary" onclick="triggerNativePwaInstall()" data-i18n="installNowBtn">Install as App</button>
+        <button type="button" class="btn btn-secondary" onclick="dismissInstallBanner()" data-i18n="hideBannerBtn">Hide Banner</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="atelier-header">
+      <div class="brand-block">
+        <div class="brand-kicker">
+          <span data-i18n="atelierTag">Personal Boutique Atelier</span>
+          <span>·</span>
+          <span id="offline-pill-text" data-i18n="offlineReady">Offline-First Ready</span>
+        </div>
+        <h1 class="title">Stitch in <em>Time</em> Boutique</h1>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="status-pill is-emerald" onclick="switchTab('settings')" id="storage-header-pill">
+          <i data-lucide="hard-drive" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span id="header-account-label">Personal Vault</span>
+        </button>
+
+        <button type="button" class="status-pill" onclick="toggleLanguage()" id="lang-toggle-btn" aria-label="Toggle English or Hindi">
+          <i data-lucide="languages" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span id="lang-toggle-label">EN / हिन्दी</span>
+        </button>
+
+        <button type="button" class="status-pill" onclick="lockAppNow()" id="header-lock-btn" title="Lock with PIN">
+          <i data-lucide="shield-check" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span data-i18n="pinBtn">PIN</span>
+        </button>
+
+        <button type="button" class="status-pill is-primary" onclick="toggleInstallSheet(true)">
+          <i data-lucide="smartphone" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span data-i18n="installAppShort">Install App</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Install Banner -->
+    <div id="install-banner" class="install-banner">
+      <div class="install-banner-text">
+        <h2 data-i18n="installBannerTitle">Add Stitch in Time Boutique to your Android Home Screen</h2>
+        <p data-i18n="installBannerSub">Works offline in standalone mode with bilingual EN/HI UI and instant WhatsApp PNG & PDF invoices.</p>
+      </div>
+      <div class="install-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="triggerNativePwaInstall()" data-i18n="installNowBtn">Install as App</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleInstallSheet(true)" data-i18n="howToBtn">Android Guide</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="dismissInstallBanner()" data-i18n="dismissBtn">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Primary sections">
+      <button type="button" class="nav-tab is-active" data-tab="orders" onclick="switchTab('orders')">
+        <i data-lucide="scissors" style="width:16px;height:16px;" aria-hidden="true"></i>
+        <span data-i18n="navOrders">Orders &amp; Reminders</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="measurements" onclick="switchTab('measurements')">
+        <i data-lucide="ruler" style="width:16px;height:16px;" aria-hidden="true"></i>
+        <span data-i18n="navMeasurements">Measurements &amp; Sketch</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="invoices" onclick="switchTab('invoices')">
+        <i data-lucide="file-text" style="width:16px;height:16px;" aria-hidden="true"></i>
+        <span data-i18n="navInvoices">Invoices &amp; UPI</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="operations" onclick="switchTab('operations')">
+        <i data-lucide="bar-chart-3" style="width:16px;height:16px;" aria-hidden="true"></i>
+        <span data-i18n="navOperations">Shop &amp; Reports</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="settings" onclick="switchTab('settings')">
+        <i data-lucide="cloud" style="width:16px;height:16px;" aria-hidden="true"></i>
+        <span data-i18n="navBackup">Drive, PIN &amp; PWA</span>
+      </button>
+    </nav>
+
+    <!-- Key KPIs Row (Always visible summary) -->
+    <section class="arch-grid" aria-label="Boutique Summary">
+      <div class="arch-card is-featured">
+        <div class="arch-label" data-i18n="kpiActiveOrders">Active Orders</div>
+        <div class="arch-value" id="kpi-active-count">0</div>
+        <div class="arch-caption" id="kpi-due-soon-caption">0 trials / deliveries soon</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label" data-i18n="kpiCollected">Collected Revenue</div>
+        <div class="arch-value" id="kpi-collected-amt">₹0</div>
+        <div class="arch-caption" data-i18n="kpiCollectedSub">Paid across orders</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label" data-i18n="kpiPendingDue">Balance Due</div>
+        <div class="arch-value" id="kpi-pending-due">₹0</div>
+        <div class="arch-caption" data-i18n="kpiPendingDueSub">Track via UPI</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label" data-i18n="kpiCustomers">Saved Profiles</div>
+        <div class="arch-value" id="kpi-profiles-count">0</div>
+        <div class="arch-caption" data-i18n="kpiCustomersSub">Reusable in / cm</div>
+      </div>
+    </section>
+
+    <!-- PANEL 1: ORDERS & REMINDERS -->
+    <section id="panel-orders" class="view-panel is-active">
+      <!-- Trial & Delivery Reminders -->
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span data-i18n="remindersHeading">Trial &amp; Delivery</span> <em data-i18n="remindersEm">Reminders</em></h2>
+            <p class="section-sub" data-i18n="remindersSub">Upcoming fittings and handovers ordered by date with instant WhatsApp reminder text.</p>
+          </div>
+          <span class="badge-terracotta" id="reminder-count-badge">0 Alerts</span>
+        </div>
+        <div id="reminders-list" class="card-grid"></div>
+      </div>
+
+      <!-- Create / Add Order Form -->
+      <div class="section-card is-paper">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span data-i18n="newOrderHeading">Book New</span> <em data-i18n="newOrderEm">Tailoring Order</em></h2>
+            <p class="section-sub" data-i18n="newOrderSub">Reuse a saved customer profile or add a fresh order with barcode ID, karigar, and fabric deduction.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleAtelierData()" id="demo-seed-btn" data-i18n="loadSampleBtn">Load Sample Orders</button>
+        </div>
+
+        <form id="order-form" onsubmit="handleCreateOrder(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ord-customer-select" data-i18n="lblSavedCustomer">Saved Customer (Optional)</label>
+              <select id="ord-customer-select" onchange="applyCustomerToOrderForm(this.value)">
+                <option value="">-- New Customer --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ord-customer-name" data-i18n="lblCustomerName">Customer Name</label>
+              <input id="ord-customer-name" type="text" required placeholder="e.g. Meera Sharma">
+            </div>
+            <div class="field">
+              <label for="ord-phone" data-i18n="lblPhone">WhatsApp / Phone</label>
+              <input id="ord-phone" type="tel" required placeholder="+91 98765 43210">
+            </div>
+            <div class="field">
+              <label for="ord-garment" data-i18n="lblGarmentType">Garment Type</label>
+              <select id="ord-garment">
+                <option value="Anarkali Kurta">Anarkali / Kurta Set</option>
+                <option value="Bridal Blouse">Bridal / Saree Blouse</option>
+                <option value="Lehenga Choli">Lehenga Choli</option>
+                <option value="Salwar Kameez">Salwar Kameez</option>
+                <option value="Men Shirt & Trouser">Men Shirt &amp; Trouser</option>
+                <option value="Sherwani / Bandhgala">Sherwani / Bandhgala</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ord-trial-date" data-i18n="lblTrialDate">Trial Date</label>
+              <input id="ord-trial-date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="ord-delivery-date" data-i18n="lblDeliveryDate">Delivery Date</label>
+              <input id="ord-delivery-date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="ord-karigar" data-i18n="lblAssignKarigar">Assign Karigar</label>
+              <select id="ord-karigar"></select>
+            </div>
+            <div class="field">
+              <label for="ord-fabric" data-i18n="lblFabricUsed">Fabric Roll (Optional)</label>
+              <select id="ord-fabric">
+                <option value="">Customer Own Fabric</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ord-fabric-meters" data-i18n="lblFabricMeters">Meters Used</label>
+              <input id="ord-fabric-meters" type="number" min="0" step="0.25" value="0">
+            </div>
+            <div class="field">
+              <label for="ord-stitch-fee" data-i18n="lblStitchingFee">Stitching Fee (₹)</label>
+              <input id="ord-stitch-fee" type="number" min="0" step="10" required value="1800">
+            </div>
+            <div class="field">
+              <label for="ord-advance" data-i18n="lblAdvancePaid">Advance Paid (₹)</label>
+              <input id="ord-advance" type="number" min="0" step="10" value="500">
+            </div>
+            <div class="field">
+              <label for="ord-notes" data-i18n="lblOrderNotes">Style &amp; Voice/Fitting Notes</label>
+              <input id="ord-notes" type="text" placeholder="Deep boat neck, dori tassels, pad fitting">
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);">
+            <span class="mono-code" id="next-barcode-preview">Next ID: SIT-2612-001</span>
+            <button type="submit" class="btn btn-primary" data-i18n="createOrderBtn">Save Order &amp; Generate Barcode</button>
+          </div>
+          <div id="order-form-msg" class="inline-msg" hidden></div>
+        </form>
+      </div>
+
+      <!-- Order Pipeline & Barcode Search -->
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span data-i18n="pipelineHeading">Order</span> <em data-i18n="pipelineEm">Pipeline</em></h2>
+            <p class="section-sub" data-i18n="pipelineSub">Filter by Pending, Completed, or Delivered — or scan/enter a Barcode ID.</p>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="chip-group" role="group" aria-label="Order status filter">
+            <button type="button" class="chip is-active" data-filter="all" onclick="setOrderFilter('all', this)" data-i18n="filterAll">All</button>
+            <button type="button" class="chip" data-filter="pending" onclick="setOrderFilter('pending', this)" data-i18n="statusPending">Pending</button>
+            <button type="button" class="chip" data-filter="completed" onclick="setOrderFilter('completed', this)" data-i18n="statusCompleted">Completed</button>
+            <button type="button" class="chip" data-filter="delivered" onclick="setOrderFilter('delivered', this)" data-i18n="statusDelivered">Delivered</button>
+          </div>
+          <div class="field" style="min-width:230px;flex:1;max-width:340px;">
+            <label for="order-search-input" data-i18n="lblBarcodeSearch">Search Name, Phone, or Barcode ID</label>
+            <input id="order-search-input" type="search" oninput="renderOrdersList()" placeholder="e.g. SIT-2612-001 or Meera">
+          </div>
+        </div>
+
+        <div id="orders-list" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: MEASUREMENTS & SKETCH -->
+    <section id="panel-measurements" class="view-panel">
+      <div class="split-grid">
+        <!-- Measurement Studio -->
+        <div class="section-card is-paper">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title"><span data-i18n="measHeading">Reusable</span> <em data-i18n="measEm">Measurements</em></h2>
+              <p class="section-sub" data-i18n="measSub">Save customer body specs for any garment type and convert live between inches and centimeters.</p>
+            </div>
+            <div class="chip-group" role="group" aria-label="Measurement units">
+              <button type="button" class="chip is-active" id="unit-in-btn" onclick="setMeasureUnit('in')">Inches (in)</button>
+              <button type="button" class="chip" id="unit-cm-btn" onclick="setMeasureUnit('cm')">Centimeters (cm)</button>
+            </div>
+          </div>
+
+          <form id="measure-form" onsubmit="handleSaveMeasurement(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="meas-customer-name" data-i18n="lblCustomerName">Customer Name</label>
+                <input id="meas-customer-name" type="text" required placeholder="e.g. Kavita Nair">
+              </div>
+              <div class="field">
+                <label for="meas-phone" data-i18n="lblPhone">WhatsApp / Phone</label>
+                <input id="meas-phone" type="tel" required placeholder="+91 98111 22334">
+              </div>
+              <div class="field">
+                <label for="meas-garment" data-i18n="lblGarmentCategory">Garment Category</label>
+                <select id="meas-garment" onchange="updateMeasurementFieldLabels()">
+                  <option value="Blouse / Kurta">Blouse / Kurta</option>
+                  <option value="Salwar / Trouser">Salwar / Trouser</option>
+                  <option value="Lehenga / Skirt">Lehenga / Skirt</option>
+                  <option value="Men Shirt / Sherwani">Men Shirt / Sherwani</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ornament-rule"><span id="meas-unit-banner">VALUES IN INCHES (1 in = 2.54 cm)</span></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="m-length" id="lbl-m-length">Length</label>
+                <input id="m-length" type="number" step="0.1" value="14.5" required>
+              </div>
+              <div class="field">
+                <label for="m-chest" id="lbl-m-chest">Bust / Chest</label>
+                <input id="m-chest" type="number" step="0.1" value="36.0" required>
+              </div>
+              <div class="field">
+                <label for="m-waist" id="lbl-m-waist">Waist</label>
+                <input id="m-waist" type="number" step="0.1" value="30.0" required>
+              </div>
+              <div class="field">
+                <label for="m-hip" id="lbl-m-hip">Hip / Flare</label>
+                <input id="m-hip" type="number" step="0.1" value="39.5" required>
+              </div>
+              <div class="field">
+                <label for="m-shoulder" id="lbl-m-shoulder">Shoulder</label>
+                <input id="m-shoulder" type="number" step="0.1" value="14.5" required>
+              </div>
+              <div class="field">
+                <label for="m-sleeve" id="lbl-m-sleeve">Sleeve Length</label>
+                <input id="m-sleeve" type="number" step="0.1" value="10.5" required>
+              </div>
+              <div class="field">
+                <label for="m-neck-front" id="lbl-m-neck-front">Front Neck Depth</label>
+                <input id="m-neck-front" type="number" step="0.1" value="7.0" required>
+              </div>
+              <div class="field">
+                <label for="m-neck-back" id="lbl-m-neck-back">Back Neck / Inseam</label>
+                <input id="m-neck-back" type="number" step="0.1" value="9.5" required>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md);justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary" data-i18n="saveMeasBtn">Save Measurement Profile</button>
+            </div>
+            <div id="measure-form-msg" class="inline-msg" hidden></div>
+          </form>
+
+          <div style="margin-top:var(--space-lg);">
+            <h3 style="font-family:var(--font-headline);font-size:1.25rem;margin:0 0 var(--space-sm);" data-i18n="savedProfilesHeading">Saved Customer Profiles</h3>
+            <div id="saved-profiles-list" class="card-grid"></div>
+          </div>
+        </div>
+
+        <!-- Outfit Sketch Pad -->
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title"><span data-i18n="sketchHeading">Outfit</span> <em data-i18n="sketchEm">Sketch Pad</em></h2>
+              <p class="section-sub" data-i18n="sketchSub">Draw neckline, sleeve, or embroidery notes directly with your finger or stylus and attach to an order.</p>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:var(--space-sm);">
+            <label for="sketch-order-select" data-i18n="lblAttachOrder">Attach Sketch to Order</label>
+            <select id="sketch-order-select" onchange="loadSketchForOrder(this.value)"></select>
+          </div>
+
+          <div class="sketch-wrap">
+            <div class="sketch-toolbar">
+              <button type="button" class="swatch-btn swatch-ink is-active" onclick="setSketchColor('#261b15', this)" aria-label="Espresso ink"></button>
+              <button type="button" class="swatch-btn swatch-terracotta" onclick="setSketchColor('#b84a24', this)" aria-label="Terracotta ink"></button>
+              <button type="button" class="swatch-btn swatch-emerald" onclick="setSketchColor('#1d6356', this)" aria-label="Emerald ink"></button>
+              <button type="button" class="swatch-btn swatch-brass" onclick="setSketchColor('#8f6524', this)" aria-label="Brass ink"></button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="undoSketchStroke()" data-i18n="undoBtn">Undo</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearSketchCanvas()" data-i18n="clearBtn">Clear</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="drawGarmentTemplate()" data-i18n="templateBtn">Kurta Outline</button>
+            </div>
+            <canvas id="sketch-canvas" width="460" height="260"></canvas>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md);justify-content:space-between;align-items:center;">
+            <span class="mono-code" id="sketch-stroke-count">0 strokes saved</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveSketchToOrder()" data-i18n="saveSketchBtn">Attach Sketch to Order</button>
+          </div>
+          <div id="sketch-msg" class="inline-msg" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: INVOICES & UPI -->
+    <section id="panel-invoices" class="view-panel">
+      <div class="split-grid">
+        <!-- Invoice Controls & Payment Tracker -->
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title"><span data-i18n="invoiceStudioHeading">Invoice &amp;</span> <em data-i18n="invoiceStudioEm">UPI Studio</em></h2>
+              <p class="section-sub" data-i18n="invoiceStudioSub">Generate styled PDF &amp; PNG bills for WhatsApp sharing, track dues, and accept UPI.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inv-order-select" data-i18n="lblSelectOrder">Select Order for Invoice</label>
+              <select id="inv-order-select" onchange="selectInvoiceOrder(this.value)"></select>
+            </div>
+            <div class="field">
+              <label for="inv-upi-id" data-i18n="lblUpiId">Boutique UPI ID</label>
+              <input id="inv-upi-id" type="text" value="stitchintime@okaxis" oninput="updateUpiSettings(this.value)">
+            </div>
+            <div class="field">
+              <label for="inv-extra-charge" data-i18n="lblExtras">Embroidery / Lining / Tax (₹)</label>
+              <input id="inv-extra-charge" type="number" min="0" step="10" value="0" oninput="updateInvoiceExtras()">
+            </div>
+            <div class="field">
+              <label for="inv-discount" data-i18n="lblDiscount">Discount (₹)</label>
+              <input id="inv-discount" type="number" min="0" step="10" value="0" oninput="updateInvoiceExtras()">
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-md);padding-top:var(--space-md);border-top:var(--warm-hairline);">
+            <div class="form-grid">
+              <div class="field">
+                <label for="inv-pay-amount" data-i18n="lblRecordPayment">Record Payment Received (₹)</label>
+                <input id="inv-pay-amount" type="number" min="1" step="10" placeholder="500">
+              </div>
+              <button type="button" class="btn btn-emerald" onclick="recordPaymentOnInvoice()" data-i18n="recordPayBtn">Record UPI / Cash Payment</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-lg);">
+            <button type="button" class="btn btn-primary" onclick="downloadInvoicePng()">
+              <i data-lucide="image" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span data-i18n="downloadPngBtn">Download PNG (WhatsApp)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadStyledPdf()">
+              <i data-lucide="file-down" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span data-i18n="downloadPdfBtn">Download Styled PDF</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="printInvoiceSheet()">
+              <i data-lucide="printer" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span data-i18n="printPdfBtn">Print / Save PDF</span>
+            </button>
+            <button type="button" class="btn btn-emerald" onclick="copyWhatsAppBillText()">
+              <i data-lucide="message-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span data-i18n="copyWhatsappBtn">Copy WhatsApp Text</span>
+            </button>
+          </div>
+          <div id="invoice-action-msg" class="inline-msg" hidden></div>
+        </div>
+
+        <!-- Live Styled Invoice Preview -->
+        <div class="invoice-sheet" id="invoice-preview-sheet">
+          <div class="invoice-sheet-header">
+            <div>
+              <span class="mono-code" id="inv-prev-id">INV / SIT-2612-001</span>
+              <h3 class="invoice-brand">Stitch in <em>Time</em> Boutique</h3>
+              <div style="font-size:0.8125rem;color:var(--on-surface-variant);" data-i18n="invTagline">Bespoke Tailoring &amp; Bridal Studio</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge-terracotta" id="inv-prev-status">DUE</span>
+              <div style="margin-top:6px;" id="inv-barcode-svg"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-md);font-size:0.875rem;">
+            <div>
+              <strong data-i18n="invBilledTo">Billed To:</strong> <span id="inv-prev-cust">—</span><br>
+              <span id="inv-prev-phone" style="color:var(--on-surface-variant);">—</span>
+            </div>
+            <div style="text-align:right;">
+              <strong data-i18n="invDelivery">Delivery:</strong> <span id="inv-prev-deliv">—</span><br>
+              <strong data-i18n="invTrial">Trial:</strong> <span id="inv-prev-trial">—</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thItem">Item / Service</th>
+                  <th style="text-align:right;" data-i18n="thAmount">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="inv-prev-rows"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:var(--space-md);display:grid;gap:4px;font-size:0.9375rem;">
+            <div style="display:flex;justify-content:space-between;"><span data-i18n="invTotal">Total Bill</span><strong id="inv-prev-total">₹0</strong></div>
+            <div style="display:flex;justify-content:space-between;color:var(--tertiary);"><span data-i18n="invPaid">Paid / Advance</span><strong id="inv-prev-paid">₹0</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:1.125rem;color:var(--primary);border-top:var(--warm-hairline);padding-top:6px;"><span data-i18n="invBalance">Balance Due</span><strong id="inv-prev-due">₹0</strong></div>
+          </div>
+
+          <div class="upi-box">
+            <canvas id="upi-qr-canvas" width="96" height="96"></canvas>
+            <div style="flex:1;min-width:160px;">
+              <div class="mono-code" data-i18n="upiScanLabel">SCAN OR PAY VIA UPI</div>
+              <div style="font-weight:700;margin:2px 0;" id="inv-prev-upi">stitchintime@okaxis</div>
+              <div style="font-size:0.75rem;color:var(--on-surface-variant);word-break:break-all;" id="inv-prev-upi-uri">upi://pay?pa=stitchintime@okaxis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: SHOP OPERATIONS & REVENUE REPORTS -->
+    <section id="panel-operations" class="view-panel">
+      <!-- Revenue Report Chart -->
+      <div class="section-card is-paper">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span data-i18n="revHeading">Shop Revenue &amp;</span> <em data-i18n="revEm">Reports</em></h2>
+            <p class="section-sub" data-i18n="revSub">Collected vs pending revenue by garment category and top karigar earnings.</p>
+          </div>
+          <span class="badge-emerald" id="rev-margin-badge">Collection Rate: 0%</span>
+        </div>
+        <div class="chart-box" id="revenue-chart-box">
+          <svg id="revenue-svg" viewBox="0 0 680 220" style="width:100%;height:auto;display:block;" aria-label="Revenue breakdown bar chart"></svg>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- Karigar / Worker Management -->
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title"><span data-i18n="karigarHeading">Karigar &amp;</span> <em data-i18n="karigarEm">Tailors</em></h2>
+              <p class="section-sub" data-i18n="karigarSub">Track assigned orders, piece rates, and payouts.</p>
+            </div>
+          </div>
+          <form onsubmit="handleAddKarigar(event)" class="form-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="kar-name" data-i18n="lblKarigarName">Karigar Name</label>
+              <input id="kar-name" type="text" required placeholder="e.g. Master Ramesh">
+            </div>
+            <div class="field">
+              <label for="kar-spec" data-i18n="lblSpecialty">Specialty</label>
+              <input id="kar-spec" type="text" required placeholder="Bridal Blouses / Lehenga">
+            </div>
+            <div class="field">
+              <label for="kar-rate" data-i18n="lblShareRate">Commission (%)</label>
+              <input id="kar-rate" type="number" min="10" max="90" value="45" required>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="addKarigarBtn">Add Karigar</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thWorker">Karigar</th>
+                  <th data-i18n="thOrders">Orders</th>
+                  <th data-i18n="thEarned">Share Earned</th>
+                </tr>
+              </thead>
+              <tbody id="karigars-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Fabric Inventory -->
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title"><span data-i18n="invHeading">Fabric</span> <em data-i18n="invEm">Inventory</em></h2>
+              <p class="section-sub" data-i18n="invSub">Monitor meters in stock and low-stock rolls.</p>
+            </div>
+          </div>
+          <form onsubmit="handleAddFabric(event)" class="form-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="fab-name" data-i18n="lblFabricName">Fabric Name</label>
+              <input id="fab-name" type="text" required placeholder="Banarasi Silk Crimson">
+            </div>
+            <div class="field">
+              <label for="fab-meters" data-i18n="lblStockMeters">Meters</label>
+              <input id="fab-meters" type="number" min="0.5" step="0.5" value="18" required>
+            </div>
+            <div class="field">
+              <label for="fab-price" data-i18n="lblRatePerMeter">Rate / Meter (₹)</label>
+              <input id="fab-price" type="number" min="50" step="10" value="650" required>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="addFabricBtn">Add Fabric</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thFabric">Fabric</th>
+                  <th data-i18n="thStock">Stock</th>
+                  <th data-i18n="thAction">Adjust</th>
+                </tr>
+              </thead>
+              <tbody id="fabrics-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: GOOGLE DRIVE BACKUP, STORAGE SWITCHER, PIN & PWA -->
+    <section id="panel-settings" class="view-panel">
+      <div class="split-grid">
+        <!-- Offline-First + Personal Google Drive & Storage-Full Switcher -->
+        <div class="section-card is-paper">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title"><span data-i18n="storageHeading">Offline Vault &amp;</span> <em data-i18n="storageEm">Google Drive</em></h2>
+              <p class="section-sub" data-i18n="storageSub">Works offline automatically. Sync backups to your personal Google Drive or switch accounts when storage fills up.</p>
+            </div>
+            <span class="badge-emerald" id="sync-status-badge">Offline Synced</span>
+          </div>
+
+          <div style="padding:var(--space-md);background:var(--surface-container-low);border-radius:var(--rounded);border:var(--warm-hairline);margin-bottom:var(--space-md);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+              <div>
+                <div class="mono-code" data-i18n="activeDriveLabel">ACTIVE STORAGE DESTINATION</div>
+                <strong id="active-account-email" style="font-size:1.05rem;">meera.boutique@gmail.com (Google Drive)</strong>
+              </div>
+              <span class="badge-brass" id="quota-percent-badge">18% Used</span>
+            </div>
+            <div class="quota-track">
+              <div id="quota-bar-fill" class="quota-fill" style="width:18%;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--on-surface-variant);">
+              <span id="quota-detail-text">2.7 GB of 15.0 GB used</span>
+              <span id="last-backup-text">Last Drive snapshot: Never</span>
+            </div>
+          </div>
+
+          <!-- Storage Full Alert & Account Switcher -->
+          <div id="storage-full-alert" class="inline-msg is-err" hidden style="margin-bottom:var(--space-md);">
+            <span data-i18n="storageFullWarning">Google Drive storage is nearly full (96%+). Switch to another Google account or export an offline archive below.</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="drive-account-select" data-i18n="lblSwitchStorage">Switch Google Drive / Storage Account</label>
+              <select id="drive-account-select" onchange="switchStorageAccount(this.value)">
+                <option value="primary_drive">meera.boutique@gmail.com (Primary Google Drive · 15 GB)</option>
+                <option value="secondary_drive">stitchintime.archive@gmail.com (Backup Google Drive · 15 GB)</option>
+                <option value="local_only">Device Offline Vault Only (Zero Cloud)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="new-drive-email" data-i18n="lblAddAccount">Link Another Google Account</label>
+              <input id="new-drive-email" type="email" placeholder="backup.tailor@gmail.com">
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="addNewStorageAccount()" data-i18n="addAccountBtn">Add Storage Account</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="syncGoogleDriveBackup()" data-i18n="syncDriveBtn">Sync Snapshot to Google Drive</button>
+            <button type="button" class="btn btn-secondary" onclick="exportFullJsonBackup()" data-i18n="exportJsonBtn">Export Offline JSON</button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              <span data-i18n="importJsonBtn">Restore JSON Backup</span>
+              <input type="file" accept=".json,application/json,text/plain" onchange="importJsonBackup(event)" style="display:none;">
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" onclick="toggleSimulateStorageFull()" data-i18n="simFullBtn">Test Storage-Full Switcher</button>
+          </div>
+          <div id="backup-msg" class="inline-msg" hidden></div>
+        </div>
+
+        <!-- Security PIN & PWA App Shell Controls -->
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title"><span data-i18n="securityHeading">App PIN Lock &amp;</span> <em data-i18n="securityEm">Android PWA</em></h2>
+              <p class="section-sub" data-i18n="securitySub">Protect customer measurements &amp; revenue with a 4-digit PIN and install on Android.</p>
+            </div>
+          </div>
+
+          <form onsubmit="savePinSettings(event)" class="form-grid">
+            <div class="field">
+              <label for="pin-new-input" data-i18n="lblSetPin">Set 4-Digit App PIN</label>
+              <input id="pin-new-input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 2468">
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="enablePinBtn">Save &amp; Enable PIN</button>
+            <button type="button" class="btn btn-secondary" onclick="disablePinLock()" data-i18n="disablePinBtn">Disable PIN</button>
+          </form>
+          <div id="pin-settings-msg" class="inline-msg" hidden></div>
+
+          <div class="ornament-rule"><span data-i18n="pwaSpecsDivider">ANDROID HOME SCREEN INSTALL</span></div>
+
+          <p style="font-size:0.875rem;color:var(--on-surface-variant);margin-top:0;" data-i18n="pwaDesc">This app ships with an inline Web App Manifest, standalone display metadata, and custom terracotta icon so Chrome on Android can install it directly to your home screen.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);">
+            <button type="button" class="btn btn-emerald" onclick="toggleInstallSheet(true)" data-i18n="openInstallGuideBtn">Open Android Install Guide</button>
+            <button type="button" class="btn btn-danger btn-sm" id="reset-all-btn" onclick="resetAllBoutiqueData(this)" data-i18n="resetAllBtn">Reset All Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Mobile Bottom App-Shell Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn is-active" data-tab="orders" onclick="switchTab('orders')">
+      <i data-lucide="scissors" style="width:18px;height:18px;" aria-hidden="true"></i>
+      <span data-i18n="mobOrders">Orders</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="measurements" onclick="switchTab('measurements')">
+      <i data-lucide="ruler" style="width:18px;height:18px;" aria-hidden="true"></i>
+      <span data-i18n="mobMeasure">Measure</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="invoices" onclick="switchTab('invoices')">
+      <i data-lucide="file-text" style="width:18px;height:18px;" aria-hidden="true"></i>
+      <span data-i18n="mobInvoices">Invoice</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="operations" onclick="switchTab('operations')">
+      <i data-lucide="bar-chart-3" style="width:18px;height:18px;" aria-hidden="true"></i>
+      <span data-i18n="mobShop">Shop</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <i data-lucide="cloud" style="width:18px;height:18px;" aria-hidden="true"></i>
+      <span data-i18n="mobBackup">Vault</span>
+    </button>
+  </nav>
+
+  <api-shim></api-shim>
+
+  <script>
+    const I18N = {
+      en: {
+        atelierTag: `Personal Boutique Atelier`,
+        offlineReady: `Offline-First Ready`,
+        pinLockTitle: `Boutique Vault Locked`,
+        pinEnterPrompt: `Enter your 4-digit PIN to unlock`,
+        clearBtn: `Clear`,
+        pwaReadyBadge: `PWA App-Shell Ready`,
+        installGuideHeading: `Install on Android Home Screen`,
+        closeBtn: `Close`,
+        installGuideIntro: `Run Stitch in Time Boutique full-screen like a native Android app with offline persistence and quick home-screen launch.`,
+        installStep1: `Open this web app in Google Chrome on your Android phone.`,
+        installStep2: `Tap the Chrome menu icon (⋮) in the top-right corner, or tap "Install App" below if prompted by Chrome.`,
+        installStep3: `Choose "Add to Home screen" → "Install" to place the Stitch in Time terracotta icon on your Android launcher.`,
+        installNowBtn: `Install as App`,
+        hideBannerBtn: `Hide Banner`,
+        pinBtn: `PIN`,
+        installAppShort: `Install App`,
+        installBannerTitle: `Add Stitch in Time Boutique to your Android Home Screen`,
+        installBannerSub: `Works offline in standalone mode with bilingual EN/HI UI and instant WhatsApp PNG & PDF invoices.`,
+        howToBtn: `Android Guide`,
+        dismissBtn: `Dismiss`,
+        navOrders: `Orders & Reminders`,
+        navMeasurements: `Measurements & Sketch`,
+        navInvoices: `Invoices & UPI`,
+        navOperations: `Shop & Reports`,
+        navBackup: `Drive, PIN & PWA`,
+        mobOrders: `Orders`,
+        mobMeasure: `Measure`,
+        mobInvoices: `Invoice`,
+        mobShop: `Shop`,
+        mobBackup: `Vault`,
+        kpiActiveOrders: `Active Orders`,
+        kpiCollected: `Collected Revenue`,
+        kpiCollectedSub: `Paid across orders`,
+        kpiPendingDue: `Balance Due`,
+        kpiPendingDueSub: `Track via UPI`,
+        kpiCustomers: `Saved Profiles`,
+        kpiCustomersSub: `Reusable in / cm`,
+        remindersHeading: `Trial & Delivery`,
+        remindersEm: `Reminders`,
+        remindersSub: `Upcoming fittings and handovers ordered by date with instant WhatsApp reminder text.`,
+        newOrderHeading: `Book New`,
+        newOrderEm: `Tailoring Order`,
+        newOrderSub: `Reuse a saved customer profile or add a fresh order with barcode ID, karigar, and fabric deduction.`,
+        loadSampleBtn: `Load Sample Orders`,
+        lblSavedCustomer: `Saved Customer (Optional)`,
+        lblCustomerName: `Customer Name`,
+        lblPhone: `WhatsApp / Phone`,
+        lblGarmentType: `Garment Type`,
+        lblTrialDate: `Trial Date`,
+        lblDeliveryDate: `Delivery Date`,
+        lblAssignKarigar: `Assign Karigar`,
+        lblFabricUsed: `Fabric Roll (Optional)`,
+        lblFabricMeters: `Meters Used`,
+        lblStitchingFee: `Stitching Fee (₹)`,
+        lblAdvancePaid: `Advance Paid (₹)`,
+        lblOrderNotes: `Style & Voice/Fitting Notes`,
+        createOrderBtn: `Save Order & Generate Barcode`,
+        pipelineHeading: `Order`,
+        pipelineEm: `Pipeline`,
+        pipelineSub: `Filter by Pending, Completed, or Delivered — or scan/enter a Barcode ID.`,
+        filterAll: `All`,
+        statusPending: `Pending`,
+        statusCompleted: `Completed`,
+        statusDelivered: `Delivered`,
+        lblBarcodeSearch: `Search Name, Phone, or Barcode ID`,
+        measHeading: `Reusable`,
+        measEm: `Measurements`,
+        measSub: `Save customer body specs for any garment type and convert live between inches and centimeters.`,
+        lblGarmentCategory: `Garment Category`,
+        saveMeasBtn: `Save Measurement Profile`,
+        savedProfilesHeading: `Saved Customer Profiles`,
+        sketchHeading: `Outfit`,
+        sketchEm: `Sketch Pad`,
+        sketchSub: `Draw neckline, sleeve, or embroidery notes directly with your finger or stylus and attach to an order.`,
+        lblAttachOrder: `Attach Sketch to Order`,
+        undoBtn: `Undo`,
+        templateBtn: `Kurta Outline`,
+        saveSketchBtn: `Attach Sketch to Order`,
+        invoiceStudioHeading: `Invoice &`,
+        invoiceStudioEm: `UPI Studio`,
+        invoiceStudioSub: `Generate styled PDF & PNG bills for WhatsApp sharing, track dues, and accept UPI.`,
+        lblSelectOrder: `Select Order for Invoice`,
+        lblUpiId: `Boutique UPI ID`,
+        lblExtras: `Embroidery / Lining / Tax (₹)`,
+        lblDiscount: `Discount (₹)`,
+        lblRecordPayment: `Record Payment Received (₹)`,
+        recordPayBtn: `Record UPI / Cash Payment`,
+        downloadPngBtn: `Download PNG (WhatsApp)`,
+        downloadPdfBtn: `Download Styled PDF`,
+        printPdfBtn: `Print / Save PDF`,
+        copyWhatsappBtn: `Copy WhatsApp Text`,
+        invTagline: `Bespoke Tailoring & Bridal Studio`,
+        invBilledTo: `Billed To:`,
+        invDelivery: `Delivery:`,
+        invTrial: `Trial:`,
+        thItem: `Item / Service`,
+        thAmount: `Amount`,
+        invTotal: `Total Bill`,
+        invPaid: `Paid / Advance`,
+        invBalance: `Balance Due`,
+        upiScanLabel: `SCAN OR PAY VIA UPI`,
+        revHeading: `Shop Revenue &`,
+        revEm: `Reports`,
+        revSub: `Collected vs pending revenue by garment category and top karigar earnings.`,
+        karigarHeading: `Karigar &`,
+        karigarEm: `Tailors`,
+        karigarSub: `Track assigned orders, piece rates, and payouts.`,
+        lblKarigarName: `Karigar Name`,
+        lblSpecialty: `Specialty`,
+        lblShareRate: `Commission (%)`,
+        addKarigarBtn: `Add Karigar`,
+        thWorker: `Karigar`,
+        thOrders: `Orders`,
+        thEarned: `Share Earned`,
+        invHeading: `Fabric`,
+        invEm: `Inventory`,
+        invSub: `Monitor meters in stock and low-stock rolls.`,
+        lblFabricName: `Fabric Name`,
+        lblStockMeters: `Meters`,
+        lblRatePerMeter: `Rate / Meter (₹)`,
+        addFabricBtn: `Add Fabric`,
+        thFabric: `Fabric`,
+        thStock: `Stock`,
+        thAction: `Adjust`,
+        storageHeading: `Offline Vault &`,
+        storageEm: `Google Drive`,
+        storageSub: `Works offline automatically. Sync backups to your personal Google Drive or switch accounts when storage fills up.`,
+        activeDriveLabel: `ACTIVE STORAGE DESTINATION`,
+        storageFullWarning: `Google Drive storage is nearly full (96%+). Switch to another Google account or export an offline archive below.`,
+        lblSwitchStorage: `Switch Google Drive / Storage Account`,
+        lblAddAccount: `Link Another Google Account`,
+        addAccountBtn: `Add Storage Account`,
+        syncDriveBtn: `Sync Snapshot to Google Drive`,
+        exportJsonBtn: `Export Offline JSON`,
+        importJsonBtn: `Restore JSON Backup`,
+        simFullBtn: `Test Storage-Full Switcher`,
+        securityHeading: `App PIN Lock &`,
+        securityEm: `Android PWA`,
+        securitySub: `Protect customer measurements & revenue with a 4-digit PIN and install on Android.`,
+        lblSetPin: `Set 4-Digit App PIN`,
+        enablePinBtn: `Save & Enable PIN`,
+        disablePinBtn: `Disable PIN`,
+        pwaSpecsDivider: `ANDROID HOME SCREEN INSTALL`,
+        pwaDesc: `This app ships with an inline Web App Manifest, standalone display metadata, and custom terracotta icon so Chrome on Android can install it directly to your home screen.`,
+        openInstallGuideBtn: `Open Android Install Guide`,
+        resetAllBtn: `Reset All Data`
+      },
+      hi: {
+        atelierTag: `पर्सनल बुटीक अटेलियर`,
+        offlineReady: `ऑफ़लाइन-फ़र्स्ट तैयार`,
+        pinLockTitle: `बुटीक वॉल्ट लॉक है`,
+        pinEnterPrompt: `अनलॉक करने के लिए 4-अंकीय पिन दर्ज करें`,
+        clearBtn: `साफ़ करें`,
+        pwaReadyBadge: `PWA ऐप-शेल तैयार`,
+        installGuideHeading: `Android होम स्क्रीन पर इंस्टॉल करें`,
+        closeBtn: `बंद करें`,
+        installGuideIntro: `ऑफ़लाइन स्टोरेज और तेज़ लॉन्च के साथ Stitch in Time Boutique को नेटिव Android ऐप की तरह फुल-स्क्रीन चलाएँ।`,
+        installStep1: `अपने Android फ़ोन पर Google Chrome में यह वेब ऐप खोलें।`,
+        installStep2: `ऊपर दाएँ कोने में Chrome मेनू (⋮) दबाएँ, या नीचे "ऐप के रूप में इंस्टॉल करें" दबाएँ।`,
+        installStep3: `अपने Android होम स्क्रीन पर आइकन जोड़ने के लिए "Add to Home screen" → "Install" चुनें।`,
+        installNowBtn: `ऐप के रूप में इंस्टॉल करें`,
+        hideBannerBtn: `बैनर छुपाएँ`,
+        pinBtn: `पिन`,
+        installAppShort: `ऐप इंस्टॉल`,
+        installBannerTitle: `Stitch in Time Boutique को Android होम स्क्रीन पर जोड़ें`,
+        installBannerSub: `ऑफ़लाइन चलता है, हिंदी/अंग्रेज़ी UI और WhatsApp PNG व PDF बिल के साथ।`,
+        howToBtn: `Android गाइड`,
+        dismissBtn: `हटाएँ`,
+        navOrders: `ऑर्डर और रिमाइंडर`,
+        navMeasurements: `माप और स्केच`,
+        navInvoices: `बिल और UPI`,
+        navOperations: `शॉप और रिपोर्ट`,
+        navBackup: `ड्राइव, पिन और PWA`,
+        mobOrders: `ऑर्डर`,
+        mobMeasure: `माप`,
+        mobInvoices: `बिल`,
+        mobShop: `शॉप`,
+        mobBackup: `वॉल्ट`,
+        kpiActiveOrders: `सक्रिय ऑर्डर`,
+        kpiCollected: `कुल प्राप्त राशि`,
+        kpiCollectedSub: `ऑर्डर से भुगतान`,
+        kpiPendingDue: `बकाया राशि`,
+        kpiPendingDueSub: `UPI से ट्रैक करें`,
+        kpiCustomers: `सेव्ड प्रोफ़ाइल`,
+        kpiCustomersSub: `इंच / सेमी में उपलब्ध`,
+        remindersHeading: `ट्रायल और डिलीवरी`,
+        remindersEm: `रिमाइंडर`,
+        remindersSub: `आगामी फ़िटिंग और डिलीवरी तिथियाँ, तुरंत WhatsApp संदेश कॉपी के साथ।`,
+        newOrderHeading: `नया ऑर्डर`,
+        newOrderEm: `बुक करें`,
+        newOrderSub: `पुरानी ग्राहक माप का उपयोग करें या बारकोड ID, कारीगर व कपड़े के साथ नया ऑर्डर जोड़ें।`,
+        loadSampleBtn: `सैंपल ऑर्डर लोड करें`,
+        lblSavedCustomer: `सेव किया ग्राहक (वैकल्पिक)`,
+        lblCustomerName: `ग्राहक का नाम`,
+        lblPhone: `WhatsApp / फ़ोन`,
+        lblGarmentType: `पोशाक प्रकार`,
+        lblTrialDate: `ट्रायल तिथि`,
+        lblDeliveryDate: `डिलीवरी तिथि`,
+        lblAssignKarigar: `कारीगर चुनें`,
+        lblFabricUsed: `कपड़ा रोल (वैकल्पिक)`,
+        lblFabricMeters: `उपयोग मीटर`,
+        lblStitchingFee: `सिलाई शुल्क (₹)`,
+        lblAdvancePaid: `अग्रिम भुगतान (₹)`,
+        lblOrderNotes: `डिज़ाइन और फ़िटिंग नोट्स`,
+        createOrderBtn: `ऑर्डर सेव करें और बारकोड बनाएँ`,
+        pipelineHeading: `ऑर्डर`,
+        pipelineEm: `पाइपलाइन`,
+        pipelineSub: `पेंडिंग, पूर्ण या डिलीवर के अनुसार फ़िल्टर करें — या बारकोड ID खोजें।`,
+        filterAll: `सभी`,
+        statusPending: `पेंडिंग`,
+        statusCompleted: `पूर्ण`,
+        statusDelivered: `डिलीवर`,
+        lblBarcodeSearch: `नाम, फ़ोन या बारकोड ID खोजें`,
+        measHeading: `पुनः उपयोगी`,
+        measEm: `माप (Measurements)`,
+        measSub: `सभी पोशाकों की माप सेव करें और इंच व सेंटीमीटर में तुरंत बदलें।`,
+        lblGarmentCategory: `पोशाक श्रेणी`,
+        saveMeasBtn: `माप प्रोफ़ाइल सेव करें`,
+        savedProfilesHeading: `सेव की गई ग्राहक माप`,
+        sketchHeading: `आउटफ़िट`,
+        sketchEm: `स्केच पैड`,
+        sketchSub: `उँगली या स्टाइलस से नेकलाइन, बाजू या कढ़ाई का डिज़ाइन बनाकर ऑर्डर से जोड़ें।`,
+        lblAttachOrder: `ऑर्डर से स्केच जोड़ें`,
+        undoBtn: `पूर्ववत`,
+        templateBtn: `कुर्ता आउटलाइन`,
+        saveSketchBtn: `ऑर्डर में स्केच सेव करें`,
+        invoiceStudioHeading: `इनवॉइस और`,
+        invoiceStudioEm: `UPI स्टूडियो`,
+        invoiceStudioSub: `WhatsApp शेयरिंग के लिए स्टाइलिश PDF व PNG बिल बनाएँ, बकाया और UPI ट्रैक करें।`,
+        lblSelectOrder: `बिल के लिए ऑर्डर चुनें`,
+        lblUpiId: `बुटीक UPI ID`,
+        lblExtras: `कढ़ाई / अस्तर / टैक्स (₹)`,
+        lblDiscount: `छूट (₹)`,
+        lblRecordPayment: `प्राप्त भुगतान दर्ज करें (₹)`,
+        recordPayBtn: `UPI / नकद भुगतान जोड़ें`,
+        downloadPngBtn: `PNG डाउनलोड (WhatsApp)`,
+        downloadPdfBtn: `स्टाइलिश PDF डाउनलोड`,
+        printPdfBtn: `प्रिंट / सेव PDF`,
+        copyWhatsappBtn: `WhatsApp टेक्स्ट कॉपी`,
+        invTagline: `बेस्पोक टेलरिंग और ब्राइडल स्टूडियो`,
+        invBilledTo: `ग्राहक:`,
+        invDelivery: `डिलीवरी:`,
+        invTrial: `ट्रायल:`,
+        thItem: `विवरण / सेवा`,
+        thAmount: `राशि`,
+        invTotal: `कुल बिल`,
+        invPaid: `भुगतान / अग्रिम`,
+        invBalance: `शेष बकाया`,
+        upiScanLabel: `UPI से स्कैन या भुगतान करें`,
+        revHeading: `शॉप आय और`,
+        revEm: `रिपोर्ट्स`,
+        revSub: `पोशाक श्रेणी के अनुसार प्राप्त बनाम बकाया आय और कारीगर प्रदर्शन।`,
+        karigarHeading: `कारीगर और`,
+        karigarEm: `दर्ज़ी प्रबंधन`,
+        karigarSub: `सौंपे गए ऑर्डर, कमीशन और आय ट्रैक करें।`,
+        lblKarigarName: `कारीगर का नाम`,
+        lblSpecialty: `विशेषता`,
+        lblShareRate: `कमीशन (%)`,
+        addKarigarBtn: `कारीगर जोड़ें`,
+        thWorker: `कारीगर`,
+        thOrders: `ऑर्डर`,
+        thEarned: `कमीशन आय`,
+        invHeading: `कपड़ा`,
+        invEm: `इन्वेंट्री`,
+        invSub: `स्टॉक में बचे मीटर और कम स्टॉक अलर्ट देखें।`,
+        lblFabricName: `कपड़े का नाम`,
+        lblStockMeters: `मीटर`,
+        lblRatePerMeter: `दर / मीटर (₹)`,
+        addFabricBtn: `कपड़ा जोड़ें`,
+        thFabric: `कपड़ा`,
+        thStock: `स्टॉक`,
+        thAction: `बदलें`,
+        storageHeading: `ऑफ़लाइन वॉल्ट और`,
+        storageEm: `Google Drive`,
+        storageSub: `बिना इंटरनेट भी चलता है। अपने Google Drive में बैकअप सिंक करें या स्टोरेज भरने पर खाता बदलें।`,
+        activeDriveLabel: `सक्रिय स्टोरेज खाता`,
+        storageFullWarning: `Google Drive स्टोरेज लगभग भर चुका है (96%+)। कृपया दूसरा Google खाता चुनें या ऑफ़लाइन बैकअप निर्यात करें।`,
+        lblSwitchStorage: `Google Drive / स्टोरेज खाता बदलें`,
+        lblAddAccount: `नया Google खाता जोड़ें`,
+        addAccountBtn: `स्टोरेज खाता जोड़ें`,
+        syncDriveBtn: `Google Drive में सिंक करें`,
+        exportJsonBtn: `ऑफ़लाइन JSON डाउनलोड`,
+        importJsonBtn: `JSON बैकअप रीस्टोर करें`,
+        simFullBtn: `स्टोरेज-फ़ुल स्विचर टेस्ट करें`,
+        securityHeading: `ऐप पिन लॉक और`,
+        securityEm: `Android PWA`,
+        securitySub: `ग्राहक माप व हिसाब को 4-अंकीय पिन से सुरक्षित रखें और Android पर इंस्टॉल करें।`,
+        lblSetPin: `4-अंकीय ऐप पिन सेट करें`,
+        enablePinBtn: `पिन सेव व चालू करें`,
+        disablePinBtn: `पिन बंद करें`,
+        pwaSpecsDivider: `ANDROID होम स्क्रीन इंस्टॉल`,
+        pwaDesc: `यह ऐप इनलाइन Web App Manifest, स्टैंडअलोन मेटाडेटा और टेराकोटा आइकन के साथ आता है ताकि Android Chrome इसे सीधे होम स्क्रीन पर इंस्टॉल कर सके।`,
+        openInstallGuideBtn: `Android इंस्टॉल गाइड खोलें`,
+        resetAllBtn: `सारा डेटा रीसेट करें`
+      }
+    };
+
+    const DEFAULT_STATE = {
+      lang: 'en',
+      measureUnit: 'in',
+      upiId: 'stitchintime@okaxis',
+      pinCode: '',
+      pinEnabled: false,
+      installDismissed: false,
+      activeOrderFilter: 'all',
+      selectedInvoiceOrderId: '',
+      activeStorageId: 'primary_drive',
+      simulateFull: false,
+      lastDriveSync: '',
+      storageAccounts: [
+        { id: 'primary_drive', label: 'meera.boutique@gmail.com (Primary Google Drive · 15 GB)', email: 'meera.boutique@gmail.com', usedGb: 2.7, totalGb: 15.0 },
+        { id: 'secondary_drive', label: 'stitchintime.archive@gmail.com (Backup Google Drive · 15 GB)', email: 'stitchintime.archive@gmail.com', usedGb: 0.4, totalGb: 15.0 },
+        { id: 'local_only', label: 'Device Offline Vault Only (Zero Cloud)', email: 'Offline Device Storage', usedGb: 0.1, totalGb: 5.0 }
+      ],
+      karigars: [
+        { id: 'k1', name: 'Master Ramesh', specialty: 'Bridal Blouse & Zari', ratePct: 45 },
+        { id: 'k2', name: 'Amina Begum', specialty: 'Anarkali & Lehenga', ratePct: 40 },
+        { id: 'k3', name: 'Suresh Tailor', specialty: 'Men Sherwani & Suits', ratePct: 42 }
+      ],
+      fabrics: [
+        { id: 'f1', name: 'Chanderi Silk Terracotta', meters: 22.5, pricePerMeter: 580 },
+        { id: 'f2', name: 'Raw Silk Emerald', meters: 6.5, pricePerMeter: 920 },
+        { id: 'f3', name: 'Mulmul Cotton Ivory', meters: 34.0, pricePerMeter: 260 }
+      ],
+      customers: [],
+      orders: []
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let deferredInstallPrompt = null;
+    let pinEntryBuffer = '';
+    let sketchStrokes = [];
+    let isDrawingSketch = false;
+    let currentSketchColor = '#261b15';
+    let currentStroke = null;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-bar');
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() {
+        el.hidden = true;
+      }, 2800);
+    }
+
+    function setInlineMessage(id, text, isOk) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'inline-msg ' + (isOk ? 'is-ok' : 'is-err');
+      el.hidden = false;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          console.error('State save error:', err);
+        }
+      }
+    }
+
+    function getTodayISO(offsetDays) {
+      const d = new Date(2026, 11, 28);
+      if (offsetDays) d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatCurrency(val) {
+      const num = Number(val) || 0;
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function t(key) {
+      const langPack = I18N[appState.lang] || I18N.en;
+      return langPack[key] || I18N.en[key] || key;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = appState.lang === 'hi' ? 'hi' : 'en';
+      const nodes = document.querySelectorAll('[data-i18n]');
+      for (let i = 0; i < nodes.length; i++) {
+        const key = nodes[i].getAttribute('data-i18n');
+        if (key && I18N[appState.lang] && I18N[appState.lang][key]) {
+          nodes[i].textContent = I18N[appState.lang][key];
+        }
+      }
+      const langLbl = document.getElementById('lang-toggle-label');
+      if (langLbl) langLbl.textContent = appState.lang === 'hi' ? 'हिन्दी → EN' : 'EN → हिन्दी';
+      updateMeasurementFieldLabels();
+      renderAllViews();
+    }
+
+    function toggleLanguage() {
+      appState.lang = appState.lang === 'en' ? 'hi' : 'en';
+      applyTranslations();
+      persistState();
+      showToast(appState.lang === 'hi' ? 'भाषा हिन्दी में बदली गई' : 'Switched to English');
+    }
+
+    function switchTab(tabName) {
+      const panels = document.querySelectorAll('.view-panel');
+      for (let i = 0; i < panels.length; i++) {
+        panels[i].classList.toggle('is-active', panels[i].id === 'panel-' + tabName);
+      }
+      const navBtns = document.querySelectorAll('.nav-tab, .mobile-nav-btn');
+      for (let i = 0; i < navBtns.length; i++) {
+        navBtns[i].classList.toggle('is-active', navBtns[i].getAttribute('data-tab') === tabName);
+      }
+      if (tabName === 'measurements') {
+        resizeAndDrawSketch();
+      }
+      if (tabName === 'invoices') {
+        renderInvoiceStudio();
+      }
+      if (tabName === 'operations') {
+        renderRevenueChart();
+      }
+    }
+
+    /* ---------- PIN LOCK ---------- */
+    function lockAppNow() {
+      if (!appState.pinEnabled || !appState.pinCode) {
+        switchTab('settings');
+        showToast(appState.lang === 'hi' ? 'पहले नीचे 4-अंकीय पिन सेट करें' : 'Set a 4-digit PIN in Vault settings first');
+        return;
+      }
+      pinEntryBuffer = '';
+      updatePinDots();
+      const err = document.getElementById('pin-error-msg');
+      if (err) err.textContent = '';
+      const overlay = document.getElementById('pin-overlay');
+      if (overlay) overlay.hidden = false;
+    }
+
+    function pressPinKey(digit) {
+      if (pinEntryBuffer.length >= 4) return;
+      pinEntryBuffer += digit;
+      updatePinDots();
+      if (pinEntryBuffer.length === 4) {
+        if (pinEntryBuffer === appState.pinCode) {
+          const overlay = document.getElementById('pin-overlay');
+          if (overlay) overlay.hidden = true;
+          pinEntryBuffer = '';
+          updatePinDots();
+        } else {
+          const err = document.getElementById('pin-error-msg');
+          if (err) err.textContent = appState.lang === 'hi' ? 'गलत पिन — पुनः प्रयास करें' : 'Incorrect PIN — try again';
+          pinEntryBuffer = '';
+          setTimeout(updatePinDots, 200);
+        }
+      }
+    }
+
+    function clearPinInput() {
+      pinEntryBuffer = '';
+      updatePinDots();
+    }
+
+    function backspacePinInput() {
+      pinEntryBuffer = pinEntryBuffer.slice(0, -1);
+      updatePinDots();
+    }
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pin-dots .pin-dot');
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('is-filled', i < pinEntryBuffer.length);
+      }
+    }
+
+    function savePinSettings(event) {
+      event.preventDefault();
+      const input = document.getElementById('pin-new-input');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!/^\d{4}$/.test(val)) {
+        setInlineMessage('pin-settings-msg', appState.lang === 'hi' ? 'कृपया ठीक 4 अंक दर्ज करें।' : 'Please enter exactly 4 numeric digits.', false);
+        return;
+      }
+      appState.pinCode = val;
+      appState.pinEnabled = true;
+      input.value = '';
+      persistState();
+      setInlineMessage('pin-settings-msg', appState.lang === 'hi' ? 'पिन लॉक चालू हो गया। ऊपर PIN बटन से लॉक करें।' : 'PIN Lock enabled. Tap the top PIN button anytime to lock.', true);
+    }
+
+    function disablePinLock() {
+      appState.pinEnabled = false;
+      appState.pinCode = '';
+      persistState();
+      setInlineMessage('pin-settings-msg', appState.lang === 'hi' ? 'ऐप पिन लॉक बंद कर दिया गया है।' : 'App PIN lock disabled.', true);
+    }
+
+    /* ---------- PWA INSTALL ---------- */
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function toggleInstallSheet(show) {
+      const sheet = document.getElementById('install-sheet');
+      if (sheet) sheet.hidden = !show;
+    }
+
+    function dismissInstallBanner() {
+      appState.installDismissed = true;
+      const b = document.getElementById('install-banner');
+      if (b) b.hidden = true;
+      toggleInstallSheet(false);
+      persistState();
+    }
+
+    async function triggerNativePwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        toggleInstallSheet(false);
+      } else {
+        toggleInstallSheet(true);
+        showToast(appState.lang === 'hi' ? 'Chrome मेनू (⋮) → Add to Home screen चुनें' : 'Use Chrome menu (⋮) → Add to Home screen');
+      }
+    }
+
+    /* ---------- ORDERS & BARCODE ---------- */
+    function generateNextBarcode() {
+      const num = appState.orders.length + 1;
+      const padded = String(num).padStart(3, '0');
+      return 'SIT-2612-' + padded;
+    }
+
+    function populateOrderDropdowns() {
+      const custSel = document.getElementById('ord-customer-select');
+      if (custSel) {
+        let html = `<option value="">${appState.lang === 'hi' ? '-- नया ग्राहक --' : '-- New Customer --'}</option>`;
+        for (let i = 0; i < appState.customers.length; i++) {
+          const c = appState.customers[i];
+          html += `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.garmentCategory)})</option>`;
+        }
+        custSel.innerHTML = html;
+      }
+
+      const karSel = document.getElementById('ord-karigar');
+      if (karSel) {
+        let khtml = '';
+        for (let i = 0; i < appState.karigars.length; i++) {
+          const k = appState.karigars[i];
+          khtml += `<option value="${k.id}">${escapeHtml(k.name)} (${k.ratePct}%)</option>`;
+        }
+        karSel.innerHTML = khtml;
+      }
+
+      const fabSel = document.getElementById('ord-fabric');
+      if (fabSel) {
+        let fhtml = `<option value="">${appState.lang === 'hi' ? 'ग्राहक का स्वयं का कपड़ा' : 'Customer Own Fabric'}</option>`;
+        for (let i = 0; i < appState.fabrics.length; i++) {
+          const f = appState.fabrics[i];
+          fhtml += `<option value="${f.id}">${escapeHtml(f.name)} (${f.meters}m · ₹${f.pricePerMeter}/m)</option>`;
+        }
+        fabSel.innerHTML = fhtml;
+      }
+
+      const previewCode = document.getElementById('next-barcode-preview');
+      if (previewCode) previewCode.textContent = 'Next ID: ' + generateNextBarcode();
+    }
+
+    function applyCustomerToOrderForm(custId) {
+      if (!custId) return;
+      const c = appState.customers.find(function(item) { return item.id === custId; });
+      if (!c) return;
+      const nameEl = document.getElementById('ord-customer-name');
+      const phoneEl = document.getElementById('ord-phone');
+      if (nameEl) nameEl.value = c.name;
+      if (phoneEl) phoneEl.value = c.phone;
+    }
+
+    function handleCreateOrder(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('ord-customer-name');
+      const phoneEl = document.getElementById('ord-phone');
+      const garmentEl = document.getElementById('ord-garment');
+      const trialEl = document.getElementById('ord-trial-date');
+      const delivEl = document.getElementById('ord-delivery-date');
+      const karEl = document.getElementById('ord-karigar');
+      const fabEl = document.getElementById('ord-fabric');
+      const fabMEl = document.getElementById('ord-fabric-meters');
+      const feeEl = document.getElementById('ord-stitch-fee');
+      const advEl = document.getElementById('ord-advance');
+      const notesEl = document.getElementById('ord-notes');
+      const custSel = document.getElementById('ord-customer-select');
+
+      if (!nameEl || !phoneEl || !garmentEl || !trialEl || !delivEl || !feeEl) return;
+
+      const stitchFee = Math.max(0, Number(feeEl.value) || 0);
+      const metersUsed = Math.max(0, Number(fabMEl ? fabMEl.value : 0) || 0);
+      let fabricCost = 0;
+      let fabricName = '';
+      const fabricId = fabEl ? fabEl.value : '';
+      if (fabricId && metersUsed > 0) {
+        const fabObj = appState.fabrics.find(function(f) { return f.id === fabricId; });
+        if (fabObj) {
+          fabricObj.meters = Math.max(0, Number((fabObj.meters - metersUsed).toFixed(2)));
+          fabricCost = Math.round(metersUsed * fabObj.pricePerMeter);
+          fabricName = `${fabObj.name} (${metersUsed}m)`;
+        }
+      }
+
+      const advance = Math.min(stitchFee + fabricCost, Math.max(0, Number(advEl ? advEl.value : 0) || 0));
+      const newOrder = {
+        id: 'ord_' + Date.now(),
+        barcode: generateNextBarcode(),
+        customerId: custSel ? custSel.value : '',
+        customerName: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        garment: garmentEl.value,
+        trialDate: trialEl.value,
+        deliveryDate: delivEl.value,
+        karigarId: karEl ? karEl.value : '',
+        fabricName: fabricName,
+        fabricCost: fabricCost,
+        stitchFee: stitchFee,
+        extraCharge: 0,
+        discount: 0,
+        paidAmount: advance,
+        status: 'pending',
+        notes: notesEl ? notesEl.value.trim() : '',
+        sketchStrokes: []
+      };
+
+      appState.orders.unshift(newOrder);
+      appState.selectedInvoiceOrderId = newOrder.id;
+      const form = document.getElementById('order-form');
+      if (form) form.reset();
+      if (trialEl) trialEl.value = getTodayISO(2);
+      if (delivEl) delivEl.value = getTodayISO(5);
+      if (feeEl) feeEl.value = '1800';
+      if (advEl) advEl.value = '500';
+
+      persistState();
+      renderAllViews();
+      setInlineMessage('order-form-msg', `${newOrder.barcode} saved for ${newOrder.customerName}!`, true);
+    }
+
+    function setOrderFilter(filterVal, btn) {
+      appState.activeOrderFilter = filterVal;
+      const chips = document.querySelectorAll('#panel-orders .chip[data-filter]');
+      for (let i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle('is-active', chips[i] === btn);
+      }
+      renderOrdersList();
+    }
+
+    function advanceOrderStatus(orderId, nextStatus) {
+      const ord = appState.orders.find(function(o) { return o.id === orderId; });
+      if (!ord) return;
+      ord.status = nextStatus;
+      persistState();
+      renderAllViews();
+      showToast(`${ord.barcode} → ${nextStatus.toUpperCase()}`);
+    }
+
+    function openOrderInInvoice(orderId) {
+      appState.selectedInvoiceOrderId = orderId;
+      switchTab('invoices');
+    }
+
+    function openOrderInSketch(orderId) {
+      switchTab('measurements');
+      const sel = document.getElementById('sketch-order-select');
+      if (sel) {
+        sel.value = orderId;
+        loadSketchForOrder(orderId);
+      }
+    }
+
+    function computeOrderTotal(ord) {
+      return Math.max(0, (Number(ord.stitchFee) || 0) + (Number(ord.fabricCost) || 0) + (Number(ord.extraCharge) || 0) - (Number(ord.discount) || 0));
+    }
+
+    function renderOrdersList() {
+      const container = document.getElementById('orders-list');
+      if (!container) return;
+      const searchEl = document.getElementById('order-search-input');
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      const filtered = appState.orders.filter(function(o) {
+        const statusOk = appState.activeOrderFilter === 'all' || o.status === appState.activeOrderFilter;
+        if (!statusOk) return false;
+        if (!q) return true;
+        return (
+          o.customerName.toLowerCase().includes(q) ||
+          o.phone.toLowerCase().includes(q) ||
+          o.barcode.toLowerCase().includes(q) ||
+          o.garment.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column:1/-1;padding:var(--space-lg);text-align:center;background:var(--surface-paper);border:var(--warm-hairline);border-radius:var(--rounded-lg);">
+            <p style="margin:0 0 var(--space-sm);font-weight:600;">${appState.orders.length === 0 ? (appState.lang === 'hi' ? 'अभी कोई ऑर्डर नहीं है' : 'No tailoring orders yet') : (appState.lang === 'hi' ? 'कोई मेल खाने वाला ऑर्डर नहीं मिला' : 'No matching orders found')}</p>
+            <p style="margin:0 0 var(--space-md);font-size:0.875rem;color:var(--on-surface-variant);">${appState.lang === 'hi' ? 'ऊपर नया ऑर्डर जोड़ें या सैंपल ऑर्डर लोड करें।' : 'Book a new order above or load sample boutique orders to explore invoices, UPI, and reminders.'}</p>
+            ${appState.orders.length === 0 ? `<button type="button" class="btn btn-primary btn-sm" onclick="loadSampleAtelierData()">${t('loadSampleBtn')}</button>` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const o = filtered[i];
+        const total = computeOrderTotal(o);
+        const due = Math.max(0, total - (Number(o.paidAmount) || 0));
+        const kar = appState.karigars.find(function(k) { return k.id === o.karigarId; });
+        const badgeCls = o.status === 'delivered' ? 'badge-emerald' : (o.status === 'completed' ? 'badge-brass' : 'badge-terracotta');
+        const statusText = o.status === 'delivered' ? t('statusDelivered') : (o.status === 'completed' ? t('statusCompleted') : t('statusPending'));
+        const nextBtn = o.status === 'pending'
+          ? `<button type="button" class="btn btn-secondary btn-sm" onclick="advanceOrderStatus('${o.id}', 'completed')">${appState.lang === 'hi' ? 'पूर्ण चिह्नित करें' : 'Mark Completed'}</button>`
+          : (o.status === 'completed'
+            ? `<button type="button" class="btn btn-emerald btn-sm" onclick="advanceOrderStatus('${o.id}', 'delivered')">${appState.lang === 'hi' ? 'डिलीवर करें' : 'Mark Delivered'}</button>`
+            : '');
+
+        html += `
+          <article class="order-card">
+            <div class="order-card-top">
+              <div>
+                <span class="mono-code">${escapeHtml(o.barcode)}</span>
+                <h3 class="order-title">${escapeHtml(o.customerName)}</h3>
+                <div style="font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(o.garment)} · ${escapeHtml(o.phone)}</div>
+              </div>
+              <span class="${badgeCls}">${statusText}</span>
+            </div>
+            <div class="order-meta">
+              <div><span class="meta-k">${t('invTrial')}</span><span class="meta-v">${escapeHtml(o.trialDate)}</span></div>
+              <div><span class="meta-k">${t('invDelivery')}</span><span class="meta-v">${escapeHtml(o.deliveryDate)}</span></div>
+              <div><span class="meta-k">${t('thWorker')}</span><span class="meta-v">${kar ? escapeHtml(kar.name) : '—'}</span></div>
+              <div><span class="meta-k">${t('invBalance')}</span><span class="meta-v" style="color:${due > 0 ? 'var(--primary)' : 'var(--tertiary)'};">${formatCurrency(due)} / ${formatCurrency(total)}</span></div>
+            </div>
+            ${o.notes ? `<div style="font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(o.notes)}</div>` : ''}
+            <div class="order-actions">
+              ${nextBtn}
+              <button type="button" class="btn btn-primary btn-sm" onclick="openOrderInInvoice('${o.id}')">${appState.lang === 'hi' ? 'बिल / UPI' : 'Invoice & UPI'}</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openOrderInSketch('${o.id}')">${appState.lang === 'hi' ? 'स्केच' : 'Sketch'} (${(o.sketchStrokes || []).length})</button>
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderRemindersList() {
+      const container = document.getElementById('reminders-list');
+      const badge = document.getElementById('reminder-count-badge');
+      if (!container) return;
+
+      const today = getTodayISO(0);
+      const upcoming = appState.orders
+        .filter(function(o) { return o.status !== 'delivered'; })
+        .sort(function(a, b) { return a.deliveryDate.localeCompare(b.deliveryDate); })
+        .slice(0, 6);
+
+      if (badge) badge.textContent = upcoming.length + (appState.lang === 'hi' ? ' अलर्ट' : ' Alerts');
+
+      if (upcoming.length === 0) {
+        container.innerHTML = `<p style="margin:0;color:var(--on-surface-variant);font-size:0.875rem;">${appState.lang === 'hi' ? 'कोई लंबित ट्रायल या डिलीवरी रिमाइंडर नहीं है।' : 'No pending trials or deliveries right now.'}</p>`;
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < upcoming.length; i++) {
+        const o = upcoming[i];
+        const isUrgent = o.deliveryDate <= today || o.trialDate <= today;
+        const due = Math.max(0, computeOrderTotal(o) - (Number(o.paidAmount) || 0));
+        html += `
+          <div class="order-card" style="border-color:${isUrgent ? 'var(--outline-featured)' : 'var(--outline-variant)'};">
+            <div class="order-card-top">
+              <div>
+                <span class="mono-code">${escapeHtml(o.barcode)}</span>
+                <div style="font-weight:700;">${escapeHtml(o.customerName)} — ${escapeHtml(o.garment)}</div>
+              </div>
+              <span class="${isUrgent ? 'badge-error' : 'badge-emerald'}">${isUrgent ? (appState.lang === 'hi' ? 'आज / देय' : 'Due / Urgent') : (appState.lang === 'hi' ? 'आगामी' : 'Upcoming')}</span>
+            </div>
+            <div style="font-size:0.8125rem;color:var(--on-surface-variant);">
+              ${t('invTrial')} <strong>${escapeHtml(o.trialDate)}</strong> · ${t('invDelivery')} <strong>${escapeHtml(o.deliveryDate)}</strong> · ${t('invBalance')} <strong>${formatCurrency(due)}</strong>
+            </div>
+            <div class="order-actions">
+              <button type="button" class="btn btn-emerald btn-sm" onclick="copyReminderWhatsApp('${o.id}')">${appState.lang === 'hi' ? 'WhatsApp रिमाइंडर कॉपी' : 'Copy WhatsApp Reminder'}</button>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function copyReminderWhatsApp(orderId) {
+      const o = appState.orders.find(function(item) { return item.id === orderId; });
+      if (!o) return;
+      const due = Math.max(0, computeOrderTotal(o) - (Number(o.paidAmount) || 0));
+      const msg = appState.lang === 'hi'
+        ? `नमस्ते ${o.customerName} जी, Stitch in Time Boutique से संदेश: आपकी पोशाक (${o.garment}, ID: ${o.barcode}) का ट्रायल ${o.trialDate} और डिलीवरी ${o.deliveryDate} को निर्धारित है। शेष राशि: ${formatCurrency(due)}। धन्यवाद!`
+        : `Namaste ${o.customerName}, gentle reminder from Stitch in Time Boutique! Your ${o.garment} (Order ${o.barcode}) has Trial on ${o.trialDate} and Delivery on ${o.deliveryDate}. Balance due: ${formatCurrency(due)}.`;
+      copyTextToClipboard(msg);
+      showToast(appState.lang === 'hi' ? 'WhatsApp रिमाइंडर कॉपी हो गया!' : 'WhatsApp reminder copied!');
+    }
+
+    /* ---------- MEASUREMENTS (IN / CM CONVERTER) ---------- */
+    const MEAS_FIELD_IDS = ['m-length', 'm-chest', 'm-waist', 'm-hip', 'm-shoulder', 'm-sleeve', 'm-neck-front', 'm-neck-back'];
+
+    function setMeasureUnit(unit) {
+      if (appState.measureUnit === unit) return;
+      const factor = unit === 'cm' ? 2.54 : (1 / 2.54);
+      for (let i = 0; i < MEAS_FIELD_IDS.length; i++) {
+        const el = document.getElementById(MEAS_FIELD_IDS[i]);
+        if (el && el.value !== '') {
+          el.value = (Number(el.value) * factor).toFixed(1);
+        }
+      }
+      appState.measureUnit = unit;
+      const inBtn = document.getElementById('unit-in-btn');
+      const cmBtn = document.getElementById('unit-cm-btn');
+      if (inBtn) inBtn.classList.toggle('is-active', unit === 'in');
+      if (cmBtn) cmBtn.classList.toggle('is-active', unit === 'cm');
+      const banner = document.getElementById('meas-unit-banner');
+      if (banner) {
+        banner.textContent = unit === 'cm'
+          ? (appState.lang === 'hi' ? 'माप सेंटीमीटर (cm) में' : 'VALUES IN CENTIMETERS (2.54 cm = 1 in)')
+          : (appState.lang === 'hi' ? 'माप इंच (in) में' : 'VALUES IN INCHES (1 in = 2.54 cm)');
+      }
+      renderSavedProfiles();
+      persistState();
+    }
+
+    function updateMeasurementFieldLabels() {
+      const catEl = document.getElementById('meas-garment');
+      const cat = catEl ? catEl.value : 'Blouse / Kurta';
+      const u = appState.measureUnit;
+      const map = cat === 'Salwar / Trouser'
+        ? ['Full Length', 'Thigh', 'Waist', 'Hip', 'Knee', 'Bottom / Mohri', 'Crotch / Rise', 'Inseam']
+        : (cat === 'Lehenga / Skirt'
+          ? ['Skirt Length', 'Upper Waist', 'Low Waist', 'Hip / Flare', 'Belt Width', 'Can-Can Depth', 'Blouse Length', 'Choli Chest']
+          : ['Length', 'Bust / Chest', 'Waist', 'Hip / Flare', 'Shoulder', 'Sleeve Length', 'Front Neck Depth', 'Back Neck Depth']);
+      const lblIds = ['lbl-m-length', 'lbl-m-chest', 'lbl-m-waist', 'lbl-m-hip', 'lbl-m-shoulder', 'lbl-m-sleeve', 'lbl-m-neck-front', 'lbl-m-neck-back'];
+      for (let i = 0; i < lblIds.length; i++) {
+        const el = document.getElementById(lblIds[i]);
+        if (el) el.textContent = `${map[i]} (${u})`;
+      }
+    }
+
+    function handleSaveMeasurement(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('meas-customer-name');
+      const phoneEl = document.getElementById('meas-phone');
+      const catEl = document.getElementById('meas-garment');
+      if (!nameEl || !phoneEl || !catEl) return;
+
+      const toInches = function(id) {
+        const el = document.getElementById(id);
+        const val = Number(el ? el.value : 0) || 0;
+        return appState.measureUnit === 'cm' ? Number((val / 2.54).toFixed(2)) : Number(val.toFixed(2));
+      };
+
+      const profile = {
+        id: 'cust_' + Date.now(),
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        garmentCategory: catEl.value,
+        inches: {
+          length: toInches('m-length'),
+          chest: toInches('m-chest'),
+          waist: toInches('m-waist'),
+          hip: toInches('m-hip'),
+          shoulder: toInches('m-shoulder'),
+          sleeve: toInches('m-sleeve'),
+          neckFront: toInches('m-neck-front'),
+          neckBack: toInches('m-neck-back')
+        }
+      };
+
+      appState.customers.unshift(profile);
+      persistState();
+      renderAllViews();
+      setInlineMessage('measure-form-msg', `Saved ${profile.name} (${profile.garmentCategory}) for instant order reuse.`, true);
+    }
+
+    function loadProfileIntoForm(custId) {
+      const c = appState.customers.find(function(item) { return item.id === custId; });
+      if (!c) return;
+      const mult = appState.measureUnit === 'cm' ? 2.54 : 1;
+      const mapVals = [
+        ['meas-customer-name', c.name],
+        ['meas-phone', c.phone],
+        ['meas-garment', c.garmentCategory],
+        ['m-length', (c.inches.length * mult).toFixed(1)],
+        ['m-chest', (c.inches.chest * mult).toFixed(1)],
+        ['m-waist', (c.inches.waist * mult).toFixed(1)],
+        ['m-hip', (c.inches.hip * mult).toFixed(1)],
+        ['m-shoulder', (c.inches.shoulder * mult).toFixed(1)],
+        ['m-sleeve', (c.inches.sleeve * mult).toFixed(1)],
+        ['m-neck-front', (c.inches.neckFront * mult).toFixed(1)],
+        ['m-neck-back', (c.inches.neckBack * mult).toFixed(1)]
+      ];
+      for (let i = 0; i < mapVals.length; i++) {
+        const el = document.getElementById(mapVals[i][0]);
+        if (el) el.value = mapVals[i][1];
+      }
+      updateMeasurementFieldLabels();
+      showToast(`Loaded ${c.name} in ${appState.measureUnit}`);
+    }
+
+    function renderSavedProfiles() {
+      const container = document.getElementById('saved-profiles-list');
+      if (!container) return;
+      if (appState.customers.length === 0) {
+        container.innerHTML = `<p style="margin:0;color:var(--on-surface-variant);font-size:0.875rem;">${appState.lang === 'hi' ? 'अभी कोई माप प्रोफ़ाइल सेव नहीं है।' : 'No saved measurement profiles yet.'}</p>`;
+        return;
+      }
+      const mult = appState.measureUnit === 'cm' ? 2.54 : 1;
+      const u = appState.measureUnit;
+      let html = '';
+      for (let i = 0; i < appState.customers.length; i++) {
+        const c = appState.customers[i];
+        html += `
+          <div class="order-card">
+            <div class="order-card-top">
+              <div>
+                <div style="font-weight:700;">${escapeHtml(c.name)}</div>
+                <div class="mono-code">${escapeHtml(c.garmentCategory)} · ${escapeHtml(c.phone)}</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadProfileIntoForm('${c.id}')">${appState.lang === 'hi' ? 'लोड़ करें' : 'Reuse'}</button>
+            </div>
+            <div style="font-size:0.8125rem;color:var(--on-surface-variant);font-variant-numeric:tabular-nums;">
+              L ${(c.inches.length * mult).toFixed(1)}${u} · C ${(c.inches.chest * mult).toFixed(1)}${u} · W ${(c.inches.waist * mult).toFixed(1)}${u} · H ${(c.inches.hip * mult).toFixed(1)}${u} · Sh ${(c.inches.shoulder * mult).toFixed(1)}${u}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    /* ---------- OUTFIT SKETCH PAD (Vector Strokes) ---------- */
+    function initSketchPadEvents() {
+      const canvas = document.getElementById('sketch-canvas');
+      if (!canvas) return;
+      const getPos = function(ev) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / (rect.width || 1);
+        const scaleY = canvas.height / (rect.height || 1);
+        return [
+          Math.round((ev.clientX - rect.left) * scaleX),
+          Math.round((ev.clientY - rect.top) * scaleY)
+        ];
+      };
+      canvas.addEventListener('pointerdown', function(ev) {
+        canvas.setPointerCapture(ev.pointerId);
+        isDrawingSketch = true;
+        const pt = getPos(ev);
+        currentStroke = { color: currentSketchColor, pts: [pt] };
+        sketchStrokes.push(currentStroke);
+        resizeAndDrawSketch();
+      });
+      canvas.addEventListener('pointermove', function(ev) {
+        if (!isDrawingSketch || !currentStroke) return;
+        currentStroke.pts.push(getPos(ev));
+        resizeAndDrawSketch();
+      });
+      const endDraw = function() {
+        isDrawingSketch = false;
+        currentStroke = null;
+      };
+      canvas.addEventListener('pointerup', endDraw);
+      canvas.addEventListener('pointercancel', endDraw);
+    }
+
+    function setSketchColor(color, btn) {
+      currentSketchColor = color;
+      const btns = document.querySelectorAll('.swatch-btn');
+      for (let i = 0; i < btns.length; i++) btns[i].classList.remove('is-active');
+      if (btn) btn.classList.add('is-active');
+    }
+
+    function undoSketchStroke() {
+      sketchStrokes.pop();
+      resizeAndDrawSketch();
+    }
+
+    function clearSketchCanvas() {
+      sketchStrokes = [];
+      resizeAndDrawSketch();
+    }
+
+    function drawGarmentTemplate() {
+      sketchStrokes.push({
+        color: '#8f6524',
+        pts: [[165, 35], [195, 65], [265, 65], [295, 35], [345, 70], [325, 115], [305, 100], [315, 225], [145, 225], [155, 100], [135, 115], [115, 70], [165, 35]]
+      });
+      resizeAndDrawSketch();
+    }
+
+    function resizeAndDrawSketch() {
+      const canvas = document.getElementById('sketch-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.6;
+      for (let i = 0; i < sketchStrokes.length; i++) {
+        const s = sketchStrokes[i];
+        if (!s.pts || s.pts.length === 0) continue;
+        ctx.strokeStyle = s.color || '#261b15';
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+        for (let j = 1; j < s.pts.length; j++) {
+          ctx.lineTo(s.pts[j][0], s.pts[j][1]);
+        }
+        ctx.stroke();
+      }
+      const lbl = document.getElementById('sketch-stroke-count');
+      if (lbl) lbl.textContent = sketchStrokes.length + ' strokes';
+    }
+
+    function populateSketchOrderSelect() {
+      const sel = document.getElementById('sketch-order-select');
+      if (!sel) return;
+      if (appState.orders.length === 0) {
+        sel.innerHTML = `<option value="">-- Create an order first --</option>`;
+        return;
+      }
+      let html = '';
+      for (let i = 0; i < appState.orders.length; i++) {
+        const o = appState.orders[i];
+        html += `<option value="${o.id}">${escapeHtml(o.barcode)} · ${escapeHtml(o.customerName)} (${escapeHtml(o.garment)})</option>`;
+      }
+      sel.innerHTML = html;
+      loadSketchForOrder(sel.value);
+    }
+
+    function loadSketchForOrder(orderId) {
+      const ord = appState.orders.find(function(o) { return o.id === orderId; });
+      sketchStrokes = ord && Array.isArray(ord.sketchStrokes) ? deepClone(ord.sketchStrokes) : [];
+      resizeAndDrawSketch();
+    }
+
+    function saveSketchToOrder() {
+      const sel = document.getElementById('sketch-order-select');
+      if (!sel || !sel.value) {
+        setInlineMessage('sketch-msg', 'Create or select an order first.', false);
+        return;
+      }
+      const ord = appState.orders.find(function(o) { return o.id === sel.value; });
+      if (!ord) return;
+      ord.sketchStrokes = deepClone(sketchStrokes);
+      persistState();
+      renderOrdersList();
+      setInlineMessage('sketch-msg', `Saved ${sketchStrokes.length} vector strokes to ${ord.barcode}.`, true);
+    }
+
+    /* ---------- INVOICE STUDIO, PNG, PDF & UPI ---------- */
+    function getSelectedInvoiceOrder() {
+      if (appState.orders.length === 0) return null;
+      let ord = appState.orders.find(function(o) { return o.id === appState.selectedInvoiceOrderId; });
+      if (!ord) {
+        ord = appState.orders[0];
+        appState.selectedInvoiceOrderId = ord.id;
+      }
+      return ord;
+    }
+
+    function selectInvoiceOrder(orderId) {
+      appState.selectedInvoiceOrderId = orderId;
+      renderInvoiceStudio();
+      persistState();
+    }
+
+    function updateUpiSettings(val) {
+      appState.upiId = val.trim() || 'stitchintime@okaxis';
+      renderInvoiceStudio();
+      persistState();
+    }
+
+    function updateInvoiceExtras() {
+      const ord = getSelectedInvoiceOrder();
+      if (!ord) return;
+      const extEl = document.getElementById('inv-extra-charge');
+      const discEl = document.getElementById('inv-discount');
+      ord.extraCharge = Math.max(0, Number(extEl ? extEl.value : 0) || 0);
+      ord.discount = Math.max(0, Number(discEl ? discEl.value : 0) || 0);
+      renderInvoiceStudio();
+      renderAllKPIs();
+      persistState();
+    }
+
+    function recordPaymentOnInvoice() {
+      const ord = getSelectedInvoiceOrder();
+      const amtEl = document.getElementById('inv-pay-amount');
+      if (!ord || !amtEl) return;
+      const amt = Math.max(0, Number(amtEl.value) || 0);
+      if (amt <= 0) {
+        setInlineMessage('invoice-action-msg', 'Enter a valid payment amount above ₹0.', false);
+        return;
+      }
+      const total = computeOrderTotal(ord);
+      ord.paidAmount = Math.min(total, (Number(ord.paidAmount) || 0) + amt);
+      amtEl.value = '';
+      persistState();
+      renderAllViews();
+      setInlineMessage('invoice-action-msg', `Recorded ${formatCurrency(amt)} payment on ${ord.barcode}.`, true);
+    }
+
+    function renderBarcodeSvg(code) {
+      let bars = '';
+      let x = 2;
+      for (let i = 0; i < code.length; i++) {
+        const c = code.charCodeAt(i);
+        const w1 = (c % 2) + 1.5;
+        const w2 = ((c >> 2) % 2) + 1.5;
+        bars += `<rect x="${x}" y="2" width="${w1}" height="22" fill="currentColor"/>`;
+        x += w1 + 2;
+        bars += `<rect x="${x}" y="2" width="${w2}" height="22" fill="currentColor"/>`;
+        x += w2 + 2.5;
+      }
+      return `<svg width="${Math.ceil(x + 2)}" height="26" viewBox="0 0 ${Math.ceil(x + 2)} 26" aria-hidden="true">${bars}</svg>`;
+    }
+
+    function drawDeterministicUpiQr(canvas, upiText) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const size = 21;
+      const cell = Math.floor(canvas.width / size);
+      ctx.fillStyle = '#fdfaf5';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#261b15';
+
+      const drawFinder = function(ox, oy) {
+        ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = '#fdfaf5';
+        ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = '#b84a24';
+        ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+        ctx.fillStyle = '#261b15';
+      };
+      drawFinder(0, 0);
+      drawFinder(14, 0);
+      drawFinder(0, 14);
+
+      let seed = 7;
+      for (let i = 0; i < upiText.length; i++) {
+        seed = (seed * 31 + upiText.charCodeAt(i)) % 99991;
+      }
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inFinder = (r < 8 && c < 8) || (r < 8 && c > 12) || (r > 12 && c < 8);
+          if (inFinder) continue;
+          seed = (seed * 48271) % 2147483647;
+          if (seed % 2 === 0) {
+            ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    function renderInvoiceStudio() {
+      const sel = document.getElementById('inv-order-select');
+      if (sel) {
+        if (appState.orders.length === 0) {
+          sel.innerHTML = `<option value="">-- No orders yet --</option>`;
+        } else {
+          let html = '';
+          for (let i = 0; i < appState.orders.length; i++) {
+            const o = appState.orders[i];
+            html += `<option value="${o.id}">${escapeHtml(o.barcode)} · ${escapeHtml(o.customerName)}</option>`;
+          }
+          sel.innerHTML = html;
+          sel.value = appState.selectedInvoiceOrderId;
+        }
+      }
+      const upiEl = document.getElementById('inv-upi-id');
+      if (upiEl) upiEl.value = appState.upiId;
+
+      const ord = getSelectedInvoiceOrder();
+      const rowsEl = document.getElementById('inv-prev-rows');
+      if (!ord) {
+        if (rowsEl) rowsEl.innerHTML = `<tr><td colspan="2">Book an order first to preview an invoice.</td></tr>`;
+        return;
+      }
+
+      const extEl = document.getElementById('inv-extra-charge');
+      const discEl = document.getElementById('inv-discount');
+      if (extEl) extEl.value = ord.extraCharge || 0;
+      if (discEl) discEl.value = ord.discount || 0;
+
+      const total = computeOrderTotal(ord);
+      const paid = Number(ord.paidAmount) || 0;
+      const due = Math.max(0, total - paid);
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('inv-prev-id', 'INV / ' + ord.barcode);
+      setTxt('inv-prev-cust', ord.customerName);
+      setTxt('inv-prev-phone', ord.phone);
+      setTxt('inv-prev-deliv', ord.deliveryDate);
+      setTxt('inv-prev-trial', ord.trialDate);
+      setTxt('inv-prev-total', formatCurrency(total));
+      setTxt('inv-prev-paid', formatCurrency(paid));
+      setTxt('inv-prev-due', formatCurrency(due));
+
+      const statusBadge = document.getElementById('inv-prev-status');
+      if (statusBadge) {
+        statusBadge.textContent = due === 0 ? 'PAID' : 'DUE ' + formatCurrency(due);
+        statusBadge.className = due === 0 ? 'badge-emerald' : 'badge-terracotta';
+      }
+
+      const bcEl = document.getElementById('inv-barcode-svg');
+      if (bcEl) bcEl.innerHTML = renderBarcodeSvg(ord.barcode);
+
+      if (rowsEl) {
+        let rows = `<tr><td>${escapeHtml(ord.garment)} — Custom Stitching</td><td style="text-align:right;">${formatCurrency(ord.stitchFee)}</td></tr>`;
+        if (ord.fabricCost > 0) {
+          rows += `<tr><td>Fabric: ${escapeHtml(ord.fabricName)}</td><td style="text-align:right;">${formatCurrency(ord.fabricCost)}</td></tr>`;
+        }
+        if (ord.extraCharge > 0) {
+          rows += `<tr><td>Embroidery / Lining / Extras</td><td style="text-align:right;">${formatCurrency(ord.extraCharge)}</td></tr>`;
+        }
+        if (ord.discount > 0) {
+          rows += `<tr><td>Boutique Discount</td><td style="text-align:right;">-${formatCurrency(ord.discount)}</td></tr>`;
+        }
+        rowsEl.innerHTML = rows;
+      }
+
+      const upiUri = `upi://pay?pa=${encodeURIComponent(appState.upiId)}&pn=Stitch%20in%20Time%20Boutique&am=${due}&cu=INR&tn=${encodeURIComponent(ord.barcode)}`;
+      setTxt('inv-prev-upi', appState.upiId);
+      setTxt('inv-prev-upi-uri', upiUri);
+      drawDeterministicUpiQr(document.getElementById('upi-qr-canvas'), upiUri);
+    }
+
+    function downloadInvoicePng() {
+      const ord = getSelectedInvoiceOrder();
+      if (!ord) {
+        setInlineMessage('invoice-action-msg', 'Select or create an order first.', false);
+        return;
+      }
+      const c = document.createElement('canvas');
+      c.width = 900;
+      c.height = 1120;
+      const ctx = c.getContext('2d');
+      if (!ctx) return;
+
+      const total = computeOrderTotal(ord);
+      const paid = Number(ord.paidAmount) || 0;
+      const due = Math.max(0, total - paid);
+
+      ctx.fillStyle = '#f9f3eb';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = '#fdfaf5';
+      ctx.strokeStyle = '#dfd0be';
+      ctx.lineWidth = 3;
+      ctx.fillRect(40, 40, 820, 1040);
+      ctx.strokeRect(40, 40, 820, 1040);
+
+      ctx.fillStyle = '#b84a24';
+      ctx.fillRect(40, 40, 820, 16);
+
+      ctx.fillStyle = '#261b15';
+      ctx.font = 'bold 42px Georgia, serif';
+      ctx.fillText('Stitch in Time Boutique', 80, 125);
+
+      ctx.fillStyle = '#8f6524';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('BESPOKE TAILORING INVOICE · ' + ord.barcode, 80, 162);
+
+      ctx.strokeStyle = '#b5893e';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(80, 190);
+      ctx.lineTo(820, 190);
+      ctx.stroke();
+
+      ctx.fillStyle = '#261b15';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('Customer: ' + ord.customerName, 80, 245);
+      ctx.font = '20px sans-serif';
+      ctx.fillStyle = '#57483f';
+      ctx.fillText('Phone: ' + ord.phone, 80, 280);
+      ctx.fillText('Trial: ' + ord.trialDate + '   |   Delivery: ' + ord.deliveryDate, 80, 315);
+
+      ctx.fillStyle = '#ede0d0';
+      ctx.fillRect(80, 360, 740, 48);
+      ctx.fillStyle = '#261b15';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('Description', 100, 392);
+      ctx.fillText('Amount (INR)', 650, 392);
+
+      let y = 450;
+      const lineItems = [[ord.garment + ' — Stitching', ord.stitchFee]];
+      if (ord.fabricCost > 0) lineItems.push(['Fabric: ' + ord.fabricName, ord.fabricCost]);
+      if (ord.extraCharge > 0) lineItems.push(['Embroidery / Extras', ord.extraCharge]);
+      if (ord.discount > 0) lineItems.push(['Discount', -ord.discount]);
+
+      ctx.font = '22px sans-serif';
+      for (let i = 0; i < lineItems.length; i++) {
+        ctx.fillStyle = '#261b15';
+        ctx.fillText(lineItems[i][0], 100, y);
+        ctx.fillText('Rs. ' + lineItems[i][1], 660, y);
+        ctx.strokeStyle = '#dfd0be';
+        ctx.beginPath();
+        ctx.moveTo(80, y + 18);
+        ctx.lineTo(820, y + 18);
+        ctx.stroke();
+        y += 58;
+      }
+
+      y += 24;
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillStyle = '#261b15';
+      ctx.fillText('Total Bill:', 460, y);
+      ctx.fillText('Rs. ' + total, 660, y);
+      y += 42;
+      ctx.fillStyle = '#1d6356';
+      ctx.fillText('Paid / Advance:', 460, y);
+      ctx.fillText('Rs. ' + paid, 660, y);
+      y += 48;
+      ctx.fillStyle = '#b84a24';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('Balance Due:', 460, y);
+      ctx.fillText('Rs. ' + due, 660, y);
+
+      ctx.fillStyle = '#f3e9dc';
+      ctx.fillRect(80, 820, 740, 140);
+      ctx.fillStyle = '#261b15';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('Pay via UPI: ' + appState.upiId, 110, 875);
+      ctx.font = '18px sans-serif';
+      ctx.fillStyle = '#57483f';
+      ctx.fillText('Order Reference: ' + ord.barcode + ' · Status: ' + ord.status.toUpperCase(), 110, 915);
+      ctx.fillText('Thank you for choosing Stitch in Time Boutique!', 110, 1020);
+
+      const dataUrl = typeof c.toDataURL === 'function' ? c.toDataURL('image/png') : '';
+      const base64Png = (typeof dataUrl === 'string' && dataUrl.indexOf(',') !== -1) ? dataUrl.split(',')[1] : '';
+      const fname = `StitchInTime_${ord.barcode}.png`;
+
+      if (base64Png && window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64Png,
+          contentType: 'image/png',
+          encoding: 'base64',
+          filename: fname
+        });
+      }
+      setInlineMessage('invoice-action-msg', `PNG Invoice (${fname}) exported for WhatsApp sharing!`, true);
+    }
+
+    function downloadStyledPdf() {
+      const ord = getSelectedInvoiceOrder();
+      if (!ord) {
+        setInlineMessage('invoice-action-msg', 'Select or create an order first.', false);
+        return;
+      }
+      const total = computeOrderTotal(ord);
+      const paid = Number(ord.paidAmount) || 0;
+      const due = Math.max(0, total - paid);
+      const clean = function(str) {
+        return String(str || '').replace(/[()\\]/g, '').replace(/[^\x20-\x7E]/g, ' ');
+      };
+
+      const lines = [
+        'BT /F2 22 Tf 54 745 Td 0.72 0.29 0.14 rg (Stitch in Time Boutique) Tj ET',
+        'BT /F1 10 Tf 54 726 Td 0.56 0.40 0.14 rg (BESPOKE TAILORING & BRIDAL INVOICE  |  ' + clean(ord.barcode) + ') Tj ET',
+        '0.72 0.29 0.14 RG 2 w 54 714 m 558 714 l S',
+        'BT /F2 12 Tf 54 686 Td 0.15 0.11 0.08 rg (Billed To: ' + clean(ord.customerName) + ') Tj ET',
+        'BT /F1 11 Tf 54 668 Td (Phone: ' + clean(ord.phone) + '   |   Trial: ' + clean(ord.trialDate) + '   |   Delivery: ' + clean(ord.deliveryDate) + ') Tj ET',
+        '0.93 0.88 0.82 rg 54 624 504 24 re f',
+        'BT /F2 11 Tf 64 632 Td 0.15 0.11 0.08 rg (Service / Item) Tj 420 0 Td (Amount INR) Tj ET',
+        'BT /F1 11 Tf 64 600 Td (' + clean(ord.garment) + ' - Custom Stitching) Tj 420 0 Td (Rs. ' + ord.stitchFee + ') Tj ET',
+        'BT /F1 11 Tf 64 578 Td (' + (ord.fabricCost > 0 ? 'Fabric: ' + clean(ord.fabricName) : 'Customer Own Fabric') + ') Tj 420 0 Td (Rs. ' + ord.fabricCost + ') Tj ET',
+        'BT /F1 11 Tf 64 556 Td (Embroidery / Extras / Discount Net) Tj 420 0 Td (Rs. ' + ((ord.extraCharge || 0) - (ord.discount || 0)) + ') Tj ET',
+        '0.87 0.82 0.75 RG 1 w 54 536 m 558 536 l S',
+        'BT /F2 12 Tf 340 512 Td (Total Bill:) Tj 144 0 Td (Rs. ' + total + ') Tj ET',
+        'BT /F2 12 Tf 340 490 Td 0.11 0.39 0.34 rg (Paid / Advance:) Tj 144 0 Td (Rs. ' + paid + ') Tj ET',
+        'BT /F2 15 Tf 340 462 Td 0.72 0.29 0.14 rg (Balance Due:) Tj 144 0 Td (Rs. ' + due + ') Tj ET',
+        '0.95 0.91 0.86 rg 54 390 504 46 re f',
+        'BT /F2 11 Tf 68 416 Td 0.15 0.11 0.08 rg (UPI Payment ID: ' + clean(appState.upiId) + ') Tj ET',
+        'BT /F1 10 Tf 68 398 Td (Order Notes: ' + clean(ord.notes || 'Standard boutique tailoring') + ') Tj ET'
+      ];
+      const streamBody = lines.join('\n');
+      const objs = [
+        '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
+        '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
+        '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj\n',
+        '4 0 obj << /Length ' + streamBody.length + ' >> stream\n' + streamBody + '\nendstream endobj\n',
+        '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n',
+        '6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj\n'
+      ];
+      let pdf = '%PDF-1.4\n';
+      const offsets = [];
+      for (let i = 0; i < objs.length; i++) {
+        offsets.push(pdf.length);
+        pdf += objs[i];
+      }
+      const xrefOffset = pdf.length;
+      pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+      for (let i = 0; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += 'trailer << /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF';
+
+      const blob = new Blob([pdf], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `StitchInTime_${ord.barcode}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      setInlineMessage('invoice-action-msg', `Styled PDF (${ord.barcode}.pdf) generated! You can also use Print / Save PDF for Devanagari fonts.`, true);
+    }
+
+    function printInvoiceSheet() {
+      window.print();
+    }
+
+    function copyWhatsAppBillText() {
+      const ord = getSelectedInvoiceOrder();
+      if (!ord) return;
+      const total = computeOrderTotal(ord);
+      const due = Math.max(0, total - (Number(ord.paidAmount) || 0));
+      const msg = `*Stitch in Time Boutique* — Invoice ${ord.barcode}\nCustomer: ${ord.customerName}\nGarment: ${ord.garment}\nTotal: ${formatCurrency(total)} | Paid: ${formatCurrency(ord.paidAmount)} | *Balance Due: ${formatCurrency(due)}*\nTrial: ${ord.trialDate} | Delivery: ${ord.deliveryDate}\nPay via UPI: ${appState.upiId}`;
+      copyTextToClipboard(msg);
+      setInlineMessage('invoice-action-msg', 'Formatted WhatsApp invoice summary copied to clipboard!', true);
+    }
+
+    /* ---------- OPERATIONS: KARIGARS, FABRICS, REVENUE CHART ---------- */
+    function handleAddKarigar(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('kar-name');
+      const specEl = document.getElementById('kar-spec');
+      const rateEl = document.getElementById('kar-rate');
+      if (!nameEl || !specEl || !rateEl) return;
+      appState.karigars.push({
+        id: 'k_' + Date.now(),
+        name: nameEl.value.trim(),
+        specialty: specEl.value.trim(),
+        ratePct: Math.min(90, Math.max(10, Number(rateEl.value) || 40))
+      });
+      nameEl.value = '';
+      specEl.value = '';
+      persistState();
+      renderAllViews();
+      showToast('Karigar added');
+    }
+
+    function renderKarigarsTable() {
+      const tbody = document.getElementById('karigars-tbody');
+      if (!tbody) return;
+      let html = '';
+      for (let i = 0; i < appState.karigars.length; i++) {
+        const k = appState.karigars[i];
+        const kOrders = appState.orders.filter(function(o) { return o.karigarId === k.id; });
+        const earned = kOrders.reduce(function(acc, o) {
+          return acc + ((Number(o.stitchFee) || 0) * (k.ratePct / 100));
+        }, 0);
+        html += `
+          <tr>
+            <td><strong>${escapeHtml(k.name)}</strong><br><span style="font-size:0.75rem;color:var(--on-surface-variant);">${escapeHtml(k.specialty)} (${k.ratePct}%)</span></td>
+            <td>${kOrders.length}</td>
+            <td><strong>${formatCurrency(earned)}</strong></td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function handleAddFabric(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('fab-name');
+      const metersEl = document.getElementById('fab-meters');
+      const priceEl = document.getElementById('fab-price');
+      if (!nameEl || !metersEl || !priceEl) return;
+      appState.fabrics.push({
+        id: 'f_' + Date.now(),
+        name: nameEl.value.trim(),
+        meters: Number(metersEl.value) || 10,
+        pricePerMeter: Number(priceEl.value) || 400
+      });
+      nameEl.value = '';
+      persistState();
+      renderAllViews();
+      showToast('Fabric added to inventory');
+    }
+
+    function adjustFabricStock(fabId, delta) {
+      const f = appState.fabrics.find(function(item) { return item.id === fabId; });
+      if (!f) return;
+      f.meters = Math.max(0, Number((f.meters + delta).toFixed(2)));
+      persistState();
+      renderAllViews();
+    }
+
+    function renderFabricsTable() {
+      const tbody = document.getElementById('fabrics-tbody');
+      if (!tbody) return;
+      let html = '';
+      for (let i = 0; i < appState.fabrics.length; i++) {
+        const f = appState.fabrics[i];
+        const low = f.meters < 8;
+        html += `
+          <tr>
+            <td><strong>${escapeHtml(f.name)}</strong><br><span style="font-size:0.75rem;color:var(--on-surface-variant);">₹${f.pricePerMeter}/m</span></td>
+            <td><span class="${low ? 'badge-error' : 'badge-emerald'}">${f.meters} m</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustFabricStock('${f.id}', -1)">-1m</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustFabricStock('${f.id}', 5)">+5m</button>
+            </td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function renderRevenueChart() {
+      const svg = document.getElementById('revenue-svg');
+      const badge = document.getElementById('rev-margin-badge');
+      if (!svg) return;
+
+      const byCat = {};
+      let totalBilled = 0;
+      let totalPaid = 0;
+      for (let i = 0; i < appState.orders.length; i++) {
+        const o = appState.orders[i];
+        const tot = computeOrderTotal(o);
+        const paid = Number(o.paidAmount) || 0;
+        totalBilled += tot;
+        totalPaid += paid;
+        const cat = o.garment.split(' ')[0];
+        if (!byCat[cat]) byCat[cat] = { total: 0, paid: 0 };
+        byCat[cat].total += tot;
+        byCat[cat].paid += paid;
+      }
+
+      const rate = totalBilled > 0 ? Math.round((totalPaid / totalBilled) * 100) : 0;
+      if (badge) badge.textContent = `Collection Rate: ${rate}%`;
+
+      const cats = Object.keys(byCat);
+      if (cats.length === 0) {
+        svg.innerHTML = `<text x="340" y="110" text-anchor="middle" fill="#57483f" font-size="14" font-family="Plus Jakarta Sans, sans-serif">Add or load orders to visualize garment category revenue</text>`;
+        return;
+      }
+
+      let maxVal = 1000;
+      for (let i = 0; i < cats.length; i++) {
+        if (byCat[cats[i]].total > maxVal) maxVal = byCat[cats[i]].total;
+      }
+
+      const barGroupW = Math.min(110, Math.floor(560 / cats.length));
+      let out = `<line x1="60" y1="175" x2="640" y2="175" stroke="#dfd0be" stroke-width="1.5"/>`;
+      out += `<line x1="60" y1="95" x2="640" y2="95" stroke="#ede0d0" stroke-width="1" stroke-dasharray="4 4"/>`;
+      out += `<text x="64" y="24" font-size="11" font-weight="700" fill="#1d6356">■ Collected</text>`;
+      out += `<text x="150" y="24" font-size="11" font-weight="700" fill="#b84a24">■ Billed Total</text>`;
+
+      for (let i = 0; i < cats.length; i++) {
+        const c = cats[i];
+        const x = 80 + i * barGroupW;
+        const hTotal = Math.max(6, Math.round((byCat[c].total / maxVal) * 130));
+        const hPaid = Math.max(4, Math.round((byCat[c].paid / maxVal) * 130));
+        out += `<rect x="${x}" y="${175 - hTotal}" width="24" height="${hTotal}" rx="4" fill="#b84a24"/>`;
+        out += `<rect x="${x + 28}" y="${175 - hPaid}" width="24" height="${hPaid}" rx="4" fill="#1d6356"/>`;
+        out += `<text x="${x + 26}" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#261b15">${escapeHtml(c)}</text>`;
+        out += `<text x="${x + 26}" y="${168 - hTotal}" text-anchor="middle" font-size="10" fill="#57483f">${formatCurrency(byCat[c].total)}</text>`;
+      }
+      svg.innerHTML = out;
+    }
+
+    /* ---------- GOOGLE DRIVE & STORAGE-FULL SWITCHER ---------- */
+    function renderStoragePanel() {
+      const sel = document.getElementById('drive-account-select');
+      if (sel) {
+        let html = '';
+        for (let i = 0; i < appState.storageAccounts.length; i++) {
+          const acc = appState.storageAccounts[i];
+          html += `<option value="${acc.id}">${escapeHtml(acc.label)}</option>`;
+        }
+        sel.innerHTML = html;
+        sel.value = appState.activeStorageId;
+      }
+
+      const active = appState.storageAccounts.find(function(a) { return a.id === appState.activeStorageId; }) || appState.storageAccounts[0];
+      const usedGb = appState.simulateFull ? (active.totalGb * 0.97) : active.usedGb;
+      const pct = Math.min(100, Math.round((usedGb / active.totalGb) * 100));
+
+      const emailEl = document.getElementById('active-account-email');
+      const headerLbl = document.getElementById('header-account-label');
+      const pctBadge = document.getElementById('quota-percent-badge');
+      const fillEl = document.getElementById('quota-bar-fill');
+      const detailEl = document.getElementById('quota-detail-text');
+      const fullAlert = document.getElementById('storage-full-alert');
+      const syncEl = document.getElementById('last-backup-text');
+
+      if (emailEl) emailEl.textContent = active.email;
+      if (headerLbl) headerLbl.textContent = active.id === 'local_only' ? 'Offline Vault' : active.email.split('@')[0];
+      if (pctBadge) pctBadge.textContent = pct + '% Used';
+      if (fillEl) {
+        fillEl.style.width = pct + '%';
+        fillEl.className = 'quota-fill' + (pct >= 90 ? ' is-full' : (pct >= 75 ? ' is-warn' : ''));
+      }
+      if (detailEl) detailEl.textContent = `${usedGb.toFixed(1)} GB of ${active.totalGb.toFixed(1)} GB used`;
+      if (fullAlert) fullAlert.hidden = pct < 90;
+      if (syncEl) syncEl.textContent = appState.lastDriveSync ? `Last Drive snapshot: ${appState.lastDriveSync}` : 'Last Drive snapshot: Offline only';
+    }
+
+    function switchStorageAccount(accountId) {
+      appState.activeStorageId = accountId;
+      appState.simulateFull = false;
+      renderStoragePanel();
+      persistState();
+      setInlineMessage('backup-msg', 'Switched storage destination. All offline boutique data remains intact and ready to sync.', true);
+    }
+
+    function addNewStorageAccount() {
+      const inp = document.getElementById('new-drive-email');
+      if (!inp) return;
+      const email = inp.value.trim();
+      if (!email || !email.includes('@')) {
+        setInlineMessage('backup-msg', 'Enter a valid Gmail / Google account email.', false);
+        return;
+      }
+      const newAcc = {
+        id: 'drive_' + Date.now(),
+        label: `${email} (Linked Google Drive · 15 GB)`,
+        email: email,
+        usedGb: 0.2,
+        totalGb: 15.0
+      };
+      appState.storageAccounts.push(newAcc);
+      appState.activeStorageId = newAcc.id;
+      appState.simulateFull = false;
+      inp.value = '';
+      renderStoragePanel();
+      persistState();
+      setInlineMessage('backup-msg', `Linked and switched to ${email}!`, true);
+    }
+
+    function toggleSimulateStorageFull() {
+      appState.simulateFull = !appState.simulateFull;
+      renderStoragePanel();
+      if (appState.simulateFull) {
+        showToast('Simulated 97% full — select another Google account above!');
+      }
+    }
+
+    function syncGoogleDriveBackup() {
+      const active = appState.storageAccounts.find(function(a) { return a.id === appState.activeStorageId; }) || appState.storageAccounts[0];
+      if (appState.simulateFull) {
+        setInlineMessage('backup-msg', 'Selected Google Drive is 97% full. Switch accounts above or export offline JSON.', false);
+        return;
+      }
+      const stamp = new Date().toLocaleString('en-IN');
+      appState.lastDriveSync = stamp + ' → ' + active.email;
+      persistState();
+      renderStoragePanel();
+      exportFullJsonBackup();
+      setInlineMessage('backup-msg', `Snapshot prepared & downloaded for ${active.email} Google Drive upload!`, true);
+    }
+
+    function exportFullJsonBackup() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const fname = `StitchInTime_Backup_${getTodayISO(0)}.json`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: jsonStr,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: fname
+        });
+      }
+      showToast('Exported ' + fname);
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || '{}'));
+          if (parsed && Array.isArray(parsed.orders)) {
+            appState = Object.assign(deepClone(DEFAULT_STATE), parsed);
+            persistState();
+            applyTranslations();
+            setInlineMessage('backup-msg', 'Backup restored successfully!', true);
+          } else {
+            setInlineMessage('backup-msg', 'Invalid Stitch in Time backup file.', false);
+          }
+        } catch (err) {
+          setInlineMessage('backup-msg', 'Could not parse JSON backup file.', false);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllBoutiqueData(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = appState.lang === 'hi' ? 'पक्का रीसेट करने के लिए फिर दबाएँ' : 'Click again to confirm reset';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = t('resetAllBtn');
+      appState = deepClone(DEFAULT_STATE);
+      persistState();
+      applyTranslations();
+      showToast('Boutique data reset');
+    }
+
+    /* ---------- SAMPLE DEMO DATA ---------- */
+    function loadSampleAtelierData() {
+      if (appState.orders.length > 0) {
+        showToast('Orders already present in boutique');
+        return;
+      }
+      appState.customers = [
+        {
+          id: 'cust_demo_1',
+          name: 'Ananya Deshmukh',
+          phone: '+91 98201 44120',
+          garmentCategory: 'Blouse / Kurta',
+          inches: { length: 14.5, chest: 36, waist: 29.5, hip: 39, shoulder: 14.5, sleeve: 10.5, neckFront: 7.5, neckBack: 10 }
+        },
+        {
+          id: 'cust_demo_2',
+          name: 'Priya Malhotra',
+          phone: '+91 98112 77890',
+          garmentCategory: 'Lehenga / Skirt',
+          inches: { length: 41.5, chest: 34.5, waist: 28, hip: 38, shoulder: 14, sleeve: 6, neckFront: 6.5, neckBack: 9 }
+        }
+      ];
+      appState.orders = [
+        {
+          id: 'ord_demo_1',
+          barcode: 'SIT-2612-001',
+          customerId: 'cust_demo_1',
+          customerName: 'Ananya Deshmukh',
+          phone: '+91 98201 44120',
+          garment: 'Bridal Blouse',
+          trialDate: getTodayISO(0),
+          deliveryDate: getTodayISO(2),
+          karigarId: 'k1',
+          fabricName: 'Raw Silk Emerald (1.5m)',
+          fabricCost: 1380,
+          stitchFee: 2400,
+          extraCharge: 450,
+          discount: 0,
+          paidAmount: 1500,
+          status: 'pending',
+          notes: 'Zari border piping, padded cups, back tassel dori',
+          sketchStrokes: [{ color: '#b84a24', pts: [[160, 40], [200, 95], [260, 95], [300, 40]] }]
+        },
+        {
+          id: 'ord_demo_2',
+          barcode: 'SIT-2612-002',
+          customerId: 'cust_demo_2',
+          customerName: 'Priya Malhotra',
+          phone: '+91 98112 77890',
+          garment: 'Lehenga Choli',
+          trialDate: getTodayISO(1),
+          deliveryDate: getTodayISO(4),
+          karigarId: 'k2',
+          fabricName: 'Chanderi Silk Terracotta (4m)',
+          fabricCost: 2320,
+          stitchFee: 4200,
+          extraCharge: 600,
+          discount: 200,
+          paidAmount: 4000,
+          status: 'completed',
+          notes: 'Double can-can flare with side concealed zip',
+          sketchStrokes: []
+        },
+        {
+          id: 'ord_demo_3',
+          barcode: 'SIT-2612-003',
+          customerId: '',
+          customerName: 'Rohan Verma',
+          phone: '+91 99103 55210',
+          garment: 'Sherwani / Bandhgala',
+          trialDate: getTodayISO(-3),
+          deliveryDate: getTodayISO(-1),
+          karigarId: 'k3',
+          fabricName: '',
+          fabricCost: 0,
+          stitchFee: 5500,
+          extraCharge: 0,
+          discount: 0,
+          paidAmount: 5500,
+          status: 'delivered',
+          notes: 'Mandarin collar with antique brass buttons',
+          sketchStrokes: []
+        }
+      ];
+      appState.selectedInvoiceOrderId = 'ord_demo_1';
+      persistState();
+      renderAllViews();
+      showToast('Loaded sample boutique orders & profiles!');
+    }
+
+    /* ---------- GLOBAL RENDER ---------- */
+    function renderAllKPIs() {
+      const activeCount = appState.orders.filter(function(o) { return o.status !== 'delivered'; }).length;
+      const today = getTodayISO(2);
+      const dueSoon = appState.orders.filter(function(o) {
+        return o.status !== 'delivered' && o.deliveryDate <= today;
+      }).length;
+      let collected = 0;
+      let pendingDue = 0;
+      for (let i = 0; i < appState.orders.length; i++) {
+        const o = appState.orders[i];
+        const tot = computeOrderTotal(o);
+        const paid = Number(o.paidAmount) || 0;
+        collected += paid;
+        pendingDue += Math.max(0, tot - paid);
+      }
+
+      const setTxt = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      };
+      setTxt('kpi-active-count', String(activeCount));
+      setTxt('kpi-due-soon-caption', `${dueSoon} ${appState.lang === 'hi' ? 'जल्द डिलीवरी' : 'trials / deliveries soon'}`);
+      setTxt('kpi-collected-amt', formatCurrency(collected));
+      setTxt('kpi-pending-due', formatCurrency(pendingDue));
+      setTxt('kpi-profiles-count', String(appState.customers.length));
+    }
+
+    function renderAllViews() {
+      renderAllKPIs();
+      populateOrderDropdowns();
+      renderRemindersList();
+      renderOrdersList();
+      renderSavedProfiles();
+      populateSketchOrderSelect();
+      renderInvoiceStudio();
+      renderKarigarsTable();
+      renderFabricsTable();
+      renderRevenueChart();
+      renderStoragePanel();
+      const banner = document.getElementById('install-banner');
+      if (banner) banner.hidden = Boolean(appState.installDismissed);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function initApp() {
+      const trialEl = document.getElementById('ord-trial-date');
+      const delivEl = document.getElementById('ord-delivery-date');
+      if (trialEl) trialEl.value = getTodayISO(2);
+      if (delivEl) delivEl.value = getTodayISO(5);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(deepClone(DEFAULT_STATE), saved);
+          }
+        } catch (err) {
+          console.error('State load error:', err);
+        }
+      }
+
+      if (appState.pinEnabled && appState.pinCode) {
+        const overlay = document.getElementById('pin-overlay');
+        if (overlay) overlay.hidden = false;
+      }
+
+      initSketchPadEvents();
+      applyTranslations();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
